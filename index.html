@@ -419,6 +419,50 @@ audio{width:100%}
  footer button{height:clamp(25px,8dvh,36px);font-size:12px}
  #again{width:auto;font-size:12px;gap:4px}
 }
+
+/* Landscape phones: expose every mixer control at once without changing portrait. */
+@media(max-width:1024px) and (max-height:520px) and (orientation:landscape){
+  #station{grid-template-columns:minmax(0,1fr) minmax(300px,42%) minmax(0,1fr)}
+  #mixer{grid-column:2;grid-row:1;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:4px;min-width:0;padding:4px 5px}
+  #B{grid-column:3}
+  .mixhead,#equalizer,#vu{display:none}
+  #levels{display:grid;grid-template-columns:minmax(0,1fr) 27px 27px;gap:4px;min-height:0;padding:0;border:0;align-items:stretch}
+  #bank{display:flex;flex-direction:column;min-width:0;min-height:0}
+  #tabs{display:none}
+  #units{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr) minmax(0,.82fr) minmax(0,1fr) minmax(0,.82fr);gap:2px;padding:0;min-height:0;height:100%;align-content:stretch}
+  #eqs0,#eqs1{grid-column:1/-1;display:flex!important;flex-direction:row;align-items:center;justify-content:space-around;width:100%;min-width:0;gap:2px}
+  #eqs0:before,#eqs1:before{font:700 8px var(--mono);height:auto;aspect-ratio:auto;padding:2px 3px;border-radius:3px}
+  #effects0,#effects1{grid-column:1;display:flex!important;flex-direction:row;align-items:center;width:100%;min-width:0;gap:2px}
+  #loops0,#loops1{grid-column:2;display:flex!important;flex-direction:row;align-items:center;width:100%;min-width:0;gap:2px}
+  #tempo0,#tempo1{grid-column:3/-1;display:flex!important;flex-direction:row;align-items:center;width:100%;min-width:0;gap:2px}
+  #units .strip:before{display:none}
+  #units .strip>small{display:block;flex:none;width:22px;font:700 8px/1 var(--mono);letter-spacing:0;color:#526251}
+  #units .eqcol .dialwrap{width:23%;height:100%;gap:0}
+  #units .eqcol .dialwrap small{font-size:8px;line-height:1}
+  #units .knob{width:clamp(25px,4.1vh,35px)}
+  #units .cap{inset:4px}
+  #units .cap:before{width:2px;left:calc(50% - 1px)}
+  #units .strip>button{flex:1;min-width:0;height:23px;padding:0 1px;font-size:9px;letter-spacing:-.04em}
+  #units .pitchRail{height:23px;min-height:0;flex:1;background:#fbfbef;border:1px solid #afbba7;border-radius:5px;display:grid;place-items:center}
+  #units .pitchRail:before,#units .pitchRail i{display:none}
+  #units .pitchRail:after{content:attr(data-tempo);font:700 11px var(--mono);background:none;box-shadow:none;width:auto;position:static;transform:none}
+  #units .pitch output{display:none}
+  #units .bump{gap:1px}
+  #units .bump button{height:22px;width:20px;padding:0;font-size:13px}
+  .fader{width:100%;height:100%;min-height:0;gap:2px;justify-content:space-between}
+  .fader b{font-size:10px}
+  .fader output{font-size:8px}
+  .rail{min-height:45px}
+  .handle{height:20px;width:85%}
+  #blend{display:flex;gap:5px;width:100%;margin:0}
+  #centerMix{height:24px;padding:0 2px;font-size:8px;letter-spacing:0;white-space:nowrap}
+  #blend .row{gap:4px;flex:1}
+  #blend b{font-size:10px}
+  #crossfader{height:25px}
+  #crossfader::-webkit-slider-thumb{height:22px;width:18px}
+  #crossfader::-moz-range-thumb{height:20px;width:18px}
+}
+
 </style>
 </head>
 <body>
@@ -616,6 +660,7 @@ const tracks=[['Green Room',116,'Electric Piano'],['Late Checkout',120,'Muted Gu
 const colors=['#128127','#095c3a'],names=['A','B'],labels=['HIGH','MID','LOW','FILTER'];
 const small=window.matchMedia('(max-width:870px), (max-width:1024px) and (max-height:520px) and (orientation:landscape)');
 let panel=0;
+ const landscapeMixer=window.matchMedia('(max-width:1024px) and (max-height:520px) and (orientation:landscape)');
 function paint(canvas,id){
  const g=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
  const [bg,fg]=[['#138e28','#f8fae6'],['#ffcc46','#113f24'],['#d5eb88','#0c4322'],['#123d27','#fcd455'],['#e97143','#fff6da'],['#8ec6a4','#152a18']][id%6];
@@ -682,7 +727,7 @@ function responsive(){
  switchPanel(panel)
 }
 all('[data-bank]').forEach(el=>el.onclick=()=>switchPanel(+el.dataset.bank));
-small.addEventListener('change',responsive);responsive();
+small.addEventListener('change',responsive);landscapeMixer.addEventListener('change',responsive);responsive();
 
 const decks=names.map((name,n)=>({n,name,track:tracks[n],bpm:tracks[n].bpm,pos:0,cue:0,stamp:0,playing:false,eq:[0,0,0,0],level:n?0:100,verb:false,fx:false,loop:0,start:0,token:0,turn:0}));
 let ctx,program,monitor,mainGain,compressor,meters=[],monitoring=-1,lastVol=60,ready=false,loading=true;
