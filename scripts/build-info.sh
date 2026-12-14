@@ -1,13 +1,16 @@
 #!/usr/bin/env bash
-# Run immediately before uploading the Pages artifact, including manual re-runs.
+# Stamp the app before hashing the offline cache, including manual re-runs.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 : "${GITHUB_SHA:?}" "${GITHUB_RUN_NUMBER:?}" "${GITHUB_RUN_ATTEMPT:?}"
+version="v${GITHUB_RUN_NUMBER}.${GITHUB_RUN_ATTEMPT}"
+grep -q '<span id="version">' index.html
+sed -i -E "s|(<span id=\"version\">)[^<]*|\1${version}|" index.html
 mkdir -p info
 cat >info/version.txt <<EOF
 GreenCorner Beat
 部署时间：$(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M:%S %:z')
-版本号：v${GITHUB_RUN_NUMBER}.${GITHUB_RUN_ATTEMPT} (${GITHUB_SHA:0:12})
+版本号：${version} (${GITHUB_SHA:0:12})
 EOF
 
 # Keep the text readable without JS. Revalidate separately on return visits

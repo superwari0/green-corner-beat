@@ -32,7 +32,8 @@ h1,h2,h3,p{margin:0}svg{width:19px;height:19px;flex-shrink:0;vertical-align:midd
 .logo{width:48px;height:50px;stroke:none}
 h1{font:bold clamp(25px,2.2vw,34px)/1 "Helvetica Neue",Helvetica,Arial;letter-spacing:-1.5px;font-weight:850}
 h1 em{font:bold italic 1.08em/1 Georgia,serif;letter-spacing:-.06em}
-.identity p{font:500 12px/1.2 var(--mono);letter-spacing:.012em;margin-top:5px}
+#version{font-weight:400;opacity:.76;margin-left:.25em;white-space:nowrap}
+.identity p{white-space:nowrap;font:500 12px/1.2 var(--mono);letter-spacing:.012em;margin-top:5px}
 nav{background:#0a6e1f8f;padding:4px;border-radius:50px;gap:1px}
 nav button{font-size:15px;color:var(--paper);padding-inline:21px;border-radius:50px}
 nav .active{color:var(--a);background:var(--paper);box-shadow:0 1px 3px #08190622}
@@ -66,7 +67,7 @@ h2{font-size:clamp(23px,2vw,30px);letter-spacing:-.03em;line-height:1.23}
 .tempo small,.side small,.pitch small,.dialwrap small,#vu small,.mixhead,.signature{font:700 12px/1.1 var(--mono);letter-spacing:.08em;color:#526251}
 .wavebox{position:relative;background:#e2ead6;border:1px solid #adbaa6;border-radius:10px;overflow:hidden;box-shadow:inset 0 1px 3px #17341118}
 .wave{display:block;width:100%;height:clamp(46px,6.5vh,74px);touch-action:none;cursor:ew-resize}
-.barline{font:12px var(--mono);color:#40513c;padding:5px 9px 4px;border-top:1px solid #9aa89780}
+.barline{font:12px var(--mono);color:#40513c;padding:5px 9px 4px}
 .dots{gap:4px}.dots i{width:11px;height:5px;border-radius:2px;background:#bdc8b5}.dots i.on{background:var(--a)}
 .hardware{gap:2%;justify-content:space-between;margin-block:auto;min-height:210px}
 .side,.pitch,.strip,.fader{flex-direction:column;gap:6px}.side{width:17%;gap:12px}
@@ -90,7 +91,6 @@ h2{font-size:clamp(23px,2vw,30px);letter-spacing:-.03em;line-height:1.23}
 .transport button.play{flex:1.28}.play svg{width:24px;height:24px}.transport .listen{flex:0 0 15%}
 #mixer{background:linear-gradient(155deg,#e4e7d9,#dfe2d3);border-inline:1px solid #b1b9ab;display:flex;flex-direction:column;gap:12px;padding:var(--pad) clamp(13px,1.5vw,22px) 16px;box-shadow:inset 1px 0 #f9fbec,inset -1px 0 #f9fbec;justify-content:space-between}
 .mixhead{letter-spacing:.18em;color:#374937;font-size:14px}
-.screw{width:11px;height:11px;border-radius:50%;border:1px solid #9da495;background:linear-gradient(135deg,#c3cabb 42%,#80887d 43% 57%,#d3d7cb 57%);box-shadow:0 1px white}
 #equalizer{display:flex;align-items:center;justify-content:space-evenly;position:relative}
 .eqcol{width:50%;gap:8px}
 .dialwrap{position:relative;cursor:ns-resize;display:grid;place-items:center;touch-action:none}
@@ -135,7 +135,7 @@ audio{width:100%}
 @media(hover:hover){button:hover{filter:brightness(.94)}.master button:hover,nav button:not(.active):hover{background:#ffffff1a}footer button:hover,.lessonItem:hover,#notes:hover{background:#e5efdd}}
 @media(max-width:1080px){.wrap{width:99%}.deck{padding:13px}#station{grid-template-columns:38% 24% 38%}.signature span{display:none}.tempo{flex-direction:column;align-items:flex-end;gap:1px}.tempo small{font-size:10px}.deckHead{gap:7px}.song small{font-size:12px}.fxbox button{font-size:11px}.bump button{width:23px}.transport button{font-size:12px}.transport{gap:5px}nav button{padding-inline:14px}.deck .letter{height:36px}.pitch small{font-size:10px}}
 @media(min-width:871px) and (max-height:840px){:root{--space:12px;--pad:16px}.mast{height:72px}#lesson{padding-block:12px}#title{margin:6px 0 3px}#mixer{gap:8px;padding-block:14px}.knob{width:clamp(39px,5.8vh,49px)}.eqcol{gap:5px}.hardware{min-height:196px}.side{gap:8px}.side button{height:29px}.rail{min-height:98px}.fader{min-height:136px}footer{min-height:48px;padding-block:4px}.platter{width:min(61%,29vh)}}
-@media(max-width:870px){
+@media(max-width:870px), (max-width:1024px) and (max-height:520px) and (orientation:landscape){
  :root{--pad:12px;--space:9px}
  body{padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right));padding-bottom:max(9px,env(safe-area-inset-bottom))}
  .wrap{width:min(100%,580px)}
@@ -256,14 +256,13 @@ audio{width:100%}
 .installInfo img{border-radius:10px}
 .installInfo small{display:block;margin-top:2px;font-size:12px;color:#275739}
 
-/* Free mix shares a time axis while the transport readouts stay with each deck. */
+/* Free mix replaces the lesson instructions with a speed readout. */
 .session #lesson{padding-block:9px 11px}
 .session #title,.session #instruction,.session #coachLine{display:none}
 .session #goal{display:flex;align-items:center;gap:9px;flex-direction:row-reverse;justify-content:center}
 .session #feedback{margin:0;min-height:0}
 .session #targets{font:700 16px var(--mono)}
 .session #action{height:36px;font-size:14px;border-radius:9px;min-width:0;padding:0 14px}
-.session .barline{border:0}
 #alignment{background:#13291e;border-bottom:2px solid #102319}
 .lane{position:relative;--lane:#7fe496}
 .lane+.lane{--lane:var(--gold);border-top:1px solid #536557}
@@ -282,20 +281,19 @@ audio{width:100%}
 #crossfader::-webkit-slider-thumb{appearance:none;width:24px;height:34px;border-radius:5px;border:1px solid #131713;background:var(--cap);box-shadow:0 2px 4px #0005}
 #crossfader::-moz-range-thumb{width:22px;height:32px;border-radius:5px;border:1px solid #131713;background:var(--cap);box-shadow:0 2px 4px #0005}
 @media(min-width:871px){
- .session #mixer{gap:6px;padding-block:12px}
- .session #levels{padding-top:8px}
- .session .mixhead .screw{display:none}
- .session .mixbottom button{font-size:10px;padding:0 5px;height:23px;gap:3px}
- .session .mixbottom svg{width:13px}
+ #mixer{gap:6px;padding-block:12px}
+ #levels{padding-top:8px}
+ .mixbottom button{font-size:10px;padding:0 5px;height:23px;gap:3px}
+ .mixbottom svg{width:13px}
 }
 @media(min-width:871px) and (max-height:780px){
  .session #lesson{padding-block:5px 7px}
- .session #mixer{padding-block:8px;gap:4px}
- .session .eqcol{gap:3px}
- .session .knob{width:38px}
- .session #levels{padding-top:4px}
- .session .fader{min-height:125px;gap:3px}
- .session .rail{min-height:90px}
+ #mixer{padding-block:8px;gap:4px}
+ .eqcol{gap:3px}
+ .knob{width:38px}
+ #levels{padding-top:4px}
+ .fader{min-height:125px;gap:3px}
+ .rail{min-height:90px}
 }
 @media(max-width:870px){
  .session .copy{display:none}
@@ -311,9 +309,115 @@ audio{width:100%}
 @media(max-width:870px) and (max-height:710px){
  .session #exercise{min-height:36px}
  .session #lesson{padding-block:2px 4px}
- .session #levels{min-height:136px}
- .session .deck{gap:4px}
+ #levels{min-height:136px}
+ .deck{gap:4px}
  #blend{margin-top:0}
+}
+/* Keep the lesson text compact above the shared waveforms. */
+@media(min-width:871px){
+ #lesson{padding-block:10px 12px}
+ .copy{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 16px}
+ #title{margin:0;font-size:22px}
+ #instruction{grid-column:1/-1}
+}
+@media(max-width:870px) and (orientation:portrait){
+ /* Halve the slider width while keeping the A/B labels and gaps. */
+ #blend .row{width:calc(50% + 23px)}
+ .identity p{font-size:clamp(8px,2.35vw,10px)}
+ .mast{padding-block:6px;gap:5px}
+ #units .strip{height:54px}
+ #levels{min-height:148px}
+ #lesson{padding-block:7px 9px;gap:5px}
+ #exercise{gap:6px}
+ .lane .wave{height:clamp(28px,4.1svh,42px)}
+ .deck{padding-block:7px 9px;gap:6px}
+ #blend{margin-top:0}
+}
+@media(max-width:870px) and (orientation:portrait) and (max-height:810px){
+ .deck{gap:4px}
+ .platter{width:min(80%,15svh)}
+ #levels{min-height:134px}
+ #units .strip{height:49px}
+ .knob{width:34px}
+}
+/* Phone landscape keeps both decks beside the tabbed mixer. */
+@media(max-width:1024px) and (max-height:520px) and (orientation:landscape){
+ :root{--bar:clamp(29px,9.6dvh,43px);-webkit-text-size-adjust:100%}
+ body{padding:env(safe-area-inset-top) max(5px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left))}
+ .wrap{width:100%}
+ .mast{display:flex;height:var(--bar);padding:0 5px;gap:4px}
+ .identity{gap:5px}
+ .identity p{font-size:8px;line-height:1;margin-top:2px}
+ h1{font-size:16px;letter-spacing:-.7px}
+ .logo{width:25px;height:26px}
+ nav{padding:2px}
+ nav button{font-size:12px;gap:4px;height:calc(var(--bar) - 7px);padding-inline:12px}
+ .master button{height:var(--bar);width:31px}
+ #help svg{width:19px}
+ #volume{height:25px;width:62px}
+ main.wrap{border-radius:11px;display:flex;flex-direction:column;
+   min-height:calc(100dvh - var(--bar) - env(safe-area-inset-top) - max(4px,env(safe-area-inset-bottom)))}
+ #lesson,.session #lesson{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;padding:3px 9px 5px}
+ .copy{display:grid;grid-template-columns:auto 1fr;gap:2px 7px}
+ .copy .row{display:contents}
+ #catalog{height:22px;padding-inline:5px;font-size:10px}
+ #notes{height:24px;width:28px;top:0;right:0}
+ #notes svg{width:16px}
+ #title{font-size:14px;margin:0 28px 0 0}
+ #instruction{font-size:12px;line-height:1.25}
+ #exercise,.session #exercise{min-height:0;gap:9px}
+ #action,.session #action{flex:none;max-width:none;min-width:0;height:clamp(26px,8.5dvh,36px);padding:0 10px;gap:4px;font-size:13px;border-radius:7px}
+ #action svg{width:16px}
+ #goal{min-width:100px}
+ .targets{gap:4px}.target{width:21px;height:21px;font-size:11px}
+ .readout,.session #targets{font-size:14px}
+ #feedback{font-size:11px;margin-top:1px;min-height:0;line-height:1.2}
+ .session .copy{display:none}
+ .session #lesson{grid-template-columns:1fr}
+ .session #goal{justify-content:flex-end}
+ .lane .wave{height:clamp(17px,6.1dvh,34px)}
+ #toast{bottom:max(3px,env(safe-area-inset-bottom));font-size:12px;padding:4px 10px}
+ .lane:before{left:5px;width:15px;font-size:10px;line-height:15px}
+ #station{flex:1;grid-template-columns:minmax(0,1fr) 40% minmax(0,1fr);grid-template-rows:auto}
+ #B{grid-column:3}
+ .deck{gap:3px;padding:5px 7px 7px}
+ .deckHead{display:flex;gap:5px}
+ .deckHead .letter{width:20px;height:20px;font-size:13px}
+ .track b{font-size:13px}
+ .track svg{width:11px}
+ .tempo{gap:2px;font-size:12px}
+ .tempo small{font-size:9px}
+ .barline{min-height:0;font-size:10px;padding:2px 5px}
+ .hardware{flex:1;min-height:50px;margin:3px 0;container-type:size}
+ .platter{width:min(90%,100cqh)}
+ .transport button,.transport .play,.transport .listen{height:clamp(26px,8.5dvh,40px);font-size:11px}
+ .play svg{width:17px;height:17px}
+ #mixer{grid-column:2;grid-row:1;display:flex;gap:2px;padding:4px 5px;border:solid #b7bfaf;border-width:0 1px}
+ #levels{gap:3px;padding:0;min-height:0}
+ .fader{min-height:0;gap:1px;width:14%}
+ .fader b{font-size:12px}
+ .rail{min-height:65px}
+ #bank{display:flex;flex-direction:column}
+ #tabs button{font-size:11px;height:clamp(22px,6.6dvh,33px)}
+ #units{flex:1;min-height:68px;padding-top:2px;gap:2px;container-type:size}
+ #units .strip{height:calc(50% - 1px);gap:2px}
+ #units .strip:before{font-size:10px;height:16px}
+ #units .dialwrap small{font-size:9px}
+ .knob{width:min(20cqw,calc(50cqh - 10px),43px)}
+ .cap{inset:4px}
+ .strip>button,.pitchRail,.bump button{height:min(45cqh,46px);font-size:12px}
+ .pitchRail:after{font-size:13px}
+ .pitch output{font-size:10px}
+ .bump{gap:2px}.bump button{font-size:16px;width:30px}
+ #blend{display:flex;gap:6px;width:100%;margin:0}
+ #centerMix{height:30px;padding:0 2px;font-size:9px;letter-spacing:.02em;gap:3px}
+ #blend .row{gap:6px;flex:1}
+ #blend b{font-size:12px}
+ #crossfader{height:31px}
+ #crossfader::-webkit-slider-thumb{height:28px}
+ footer{min-height:0;padding:0 9px;gap:4px}
+ footer button{height:clamp(25px,8dvh,36px);font-size:12px}
+ #again{width:auto;font-size:12px;gap:4px}
 }
 </style>
 </head>
@@ -328,7 +432,7 @@ audio{width:100%}
 </symbol></defs></svg>
 <div id="paper"></div>
 <header class="spread wrap mast">
-<div class="identity row"><svg class="logo"><use href="#gc"/></svg><div><h1>GreenCorner Beat</h1><p>Made by Superwari0 &amp; YaoDK</p></div></div>
+<div class="identity row"><svg class="logo"><use href="#gc"/></svg><div><h1>GreenCorner Beat</h1><p>Made by Superwari0 &amp; YaoDK <span id="version">dev</span></p></div></div>
 <nav aria-label="模式"><button id="train" class="active"><i data-i="school"></i>课程训练</button><button id="free"><i data-i="mix"></i>自由混音</button></nav>
 <div class="row master"><button id="mute" aria-label="静音开关"><i data-i="volume"></i></button><input id="volume" type="range" aria-label="监听音量" value="60" min="0" max="100"><button id="help" aria-label="操作指南"><i data-i="help"></i></button></div>
 </header>
@@ -338,20 +442,20 @@ audio{width:100%}
 <h2 id="title"></h2><div id="instruction"></div></div>
 <div id="exercise"><div id="goal"><div id="targets" class="targets"></div><div id="feedback"></div></div><button class="primary" id="action">准备中</button></div>
 <div id="coachLine"></div></section>
-<section id="alignment" aria-label="双盘对拍波形" hidden>
- <div class="lane" data-deck="A"></div><div class="lane" data-deck="B"></div>
+<section id="alignment" aria-label="双盘对拍波形">
+ <div class="lane" data-deck="A"><canvas class="wave" id="wave0" aria-label="A 盘波形，拖动定位" title="拖动波形定位"></canvas></div>
+ <div class="lane" data-deck="B"><canvas class="wave" id="wave1" aria-label="B 盘波形，拖动定位" title="拖动波形定位"></canvas></div>
 </section>
 <div id="station">
 <section id="A" class="deck"></section>
 <section id="mixer">
- <div class="mixhead spread"><i class="screw"></i><b>MIXER</b><i class="screw"></i></div>
+ <div class="mixhead spread"><b>MIXER</b><div class="mixbottom"><button id="flat" title="重置均衡和效果器"><i data-i="reset"></i> EQ / FX</button></div></div>
  <div id="equalizer"></div>
  <div id="levels">
   <div id="bank"><div id="tabs"><button data-bank="0">EQ</button><button data-bank="1">FX</button><button data-bank="2">LOOP</button><button data-bank="3">BPM</button></div><div id="units"></div></div>
   <div id="vu"><div class="meter"><div class="led"><i id="led0"></i></div><div class="db"><span>0</span><span>−3</span><span>−6</span><span>−12</span><span>−24</span><span>∞</span></div><div class="led"><i id="led1"></i></div></div><small>MASTER</small></div>
  </div>
- <div class="mixbottom"><button id="flat" title="重置均衡和效果器"><i data-i="reset"></i> EQ / FX</button></div>
- <div id="blend" hidden>
+ <div id="blend">
   <button id="centerMix" title="横推回中" aria-label="横推回中">CROSSFADER <i data-i="reset"></i></button>
   <div class="row"><b>A</b><input id="crossfader" type="range" min="-100" max="100" value="0" aria-label="A 与 B 横推混音"><b>B</b></div>
  </div>
@@ -510,7 +614,7 @@ $('modal').onclick=e=>{if(e.target===$('modal')&&e.target.getBoundingClientRect(
 function rng(seed){return ()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)}
 const tracks=[['Green Room',116,'Electric Piano'],['Late Checkout',120,'Muted Guitar'],['Daybreak',115,'Vibraphone'],['In Bloom',117,'Flute'],['Soft Landing',118,'Jazz Organ'],['After Five',119,'Rhodes Trio']].map(([title,bpm,style],id)=>({title,bpm,id,style:'Jazzy House',key:style}));
 const colors=['#128127','#095c3a'],names=['A','B'],labels=['HIGH','MID','LOW','FILTER'];
-const small=window.matchMedia('(max-width: 870px)');
+const small=window.matchMedia('(max-width:870px), (max-width:1024px) and (max-height:520px) and (orientation:landscape)');
 let panel=0;
 function paint(canvas,id){
  const g=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
@@ -548,12 +652,12 @@ function layoutDeck(n){
  <span class="letter">${k}</span><button class="song" id="song${n}" aria-label="为 ${k} 盘选曲"><span class="track"><b id="name${n}"></b>${icon('down')}</span><small id="artist${n}"></small></button>
  <div class="tempo"><div id="bpm${n}"></div><small>BPM</small></div>
  </div>
- <div class="wavebox"><canvas class="wave" id="wave${n}" title="拖动波形定位"></canvas>
+ <div class="wavebox">
  <div class="barline spread"><span id="time${n}">00:00</span><div class="dots" id="dots${n}"><i></i><i></i><i></i><i></i></div><b id="bars${n}">BAR 01.1</b></div></div>
  <div class="hardware"><div class="side" id="side${n}">
  <div class="loopbox strip" id="loops${n}"><small>LOOP</small>${[2,4,8].map(i=>'<button id="loop'+n+i+'" aria-label="'+k+' 循环 '+i+' 拍">'+i+'</button>').join('')}</div>
  <div class="fxbox strip" id="effects${n}"><small>FX</small><button id="fx${n}">ECHO</button><button id="verb${n}">REVERB</button></div></div>
- <div class="platter" id="disc${n}" title="转动唱片定位"><canvas class="disc" width="720" height="720"></canvas><div id="needle${n}" class="needle"><canvas class="label" id="label${n}" width="320" height="320"></canvas></div></div>
+ <div class="platter" id="disc${n}" title="转动唱片搓盘"><canvas class="disc" width="720" height="720"></canvas><div id="needle${n}" class="needle"><canvas class="label" id="label${n}" width="320" height="320"></canvas></div></div>
  <div class="pitch strip" id="tempo${n}"><small>TEMPO</small><div class="pitchRail" id="pitch${n}" aria-label="${k} 盘调速" tabindex="0" role="slider" aria-valuemin="-20" aria-valuemax="20"><i></i></div><output id="rate${n}"></output><div class="bump"><button id="minus${n}" title="后移 25 毫秒">−</button><button id="plus${n}" title="前移 25 毫秒">+</button></div></div></div>
  <div class="transport"><button class="play" id="play${n}" aria-label="${k} 盘播放或暂停">${icon('play')}</button><button id="cue${n}" title="点按回到标记，长按设置标记">CUE</button><button id="sync${n}">SYNC</button><button id="listen${n}" class="listen" aria-label="${k} 盘单独监听">${icon('headphone')}</button></div>`;
  vinyl($(k).querySelector('.disc'));
@@ -773,7 +877,6 @@ function level(d,v){
 }
 function levels(a,b){level(decks[0],a);level(decks[1],b)}
 function blendGain(d){
- if(!free)return 1;
  const x=(+$('crossfader').value+100)/200;
  return Math.sin((d.n?x:1-x)*PI/2)
 }
@@ -867,11 +970,9 @@ decks.forEach(d=>{
  drag(disc,e=>{
    const {x,y}=platterPoint(e);
    // At the spindle the angle is undefined. Use straight strokes on the label.
-   const hand={x,y,linear:free&&Math.hypot(x,y)<.23,time:e.timeStamp,resume:d.playing};
-   if(free){
-     if(!d.track.data)return;
-     init();play(d,false)
-   }
+   const hand={x,y,linear:Math.hypot(x,y)<.23,time:e.timeStamp,resume:d.playing};
+   if(!d.track.data)return;
+   init();play(d,false)
    return d.hand=hand
  },(e,hand)=>{
    if(!hand||d.hand!==hand)return;
@@ -889,12 +990,10 @@ decks.forEach(d=>{
    }
    hand.x=x;hand.y=y;
    if(!beats)return;
-   if(free){
-     scratch(d,beats,e.timeStamp-hand.time);
-     const x=d.pos+beats;
-     if(d.loop&&(x<d.start||x>=d.start+d.loop))setLoop(d,0);
-     d.pos=wrap(x,total(d));d.dirty=true
-   }else{seek(d,position(d)+beats,false);d.hand=hand}
+   scratch(d,beats,e.timeStamp-hand.time);
+   const next=d.pos+beats;
+   if(d.loop&&(next<d.start||next>=d.start+d.loop))setLoop(d,0);
+   d.pos=wrap(next,total(d));d.dirty=true;
    hand.time=e.timeStamp;
    eventDJ('jog',d)
  },hand=>{
@@ -906,18 +1005,18 @@ decks.forEach(d=>{
 });
 function fmt(s){return pad(Math.floor(s/60))+':'+pad(Math.floor(s%60))}
 // Identical seconds per pixel on both lanes, including when BPMs differ.
-function visibleBeats(d){return free?(small.matches?4:6)*d.bpm/60:8}
+function visibleBeats(d){return (small.matches?4:6)*d.bpm/60}
 function draw(d,p){
  const t=d.track,cv=by(d,'wave'),r=Math.min(window.devicePixelRatio||1,2),w=Math.round(cv.clientWidth*r),h=Math.round(cv.clientHeight*r);
  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;d.dirty=true}
  if(!d.dirty&&!d.playing)return;d.dirty=false;
- const g=cv.getContext('2d'),accent=free?(d.n?'#ffd25a':'#7fe496'):colors[d.n],span=visibleBeats(d),scale=w/span,off=t.offset||0,beat=p-off;
+ const g=cv.getContext('2d'),accent=d.n?'#ffd25a':'#7fe496',span=visibleBeats(d),scale=w/span,off=t.offset||0,beat=p-off;
  g.clearRect(0,0,w,h);
  if(d.loop){g.fillStyle=accent+'18';g.fillRect(w/2+(d.start-p)*scale,0,d.loop*scale,h)}
  for(let i=Math.ceil(beat-span/2);i<=beat+span/2;i++){
    let x=Math.round(w/2+(i-beat)*scale);
-   g.fillStyle=i%4?(free?'#d5e9dc44':'#13372125'):accent+'88';g.fillRect(x,0,r*.75,h);
-   g.fillStyle=i%4?(free?'#d5e9dc99':'#233d3266'):accent;g.fillRect(x-1,0,r*1.5,i%4?4*r:7*r)
+   g.fillStyle=i%4?'#d5e9dc44':accent+'88';g.fillRect(x,0,r*.75,h);
+   g.fillStyle=i%4?'#d5e9dc99':accent;g.fillRect(x-1,0,r*1.5,i%4?4*r:7*r)
  }
  if(t.peaks){
   let step=Math.max(2,Math.round(r*2.55)),a=t.peaks,len=total(d);
@@ -929,7 +1028,7 @@ function draw(d,p){
  }
  let marker=w/2+delta(d.cue-p,total(d))*scale;
  if(marker>0&&marker<w){g.fillStyle='#ef793b';g.fillRect(marker,0,r*1.4,h);g.fillRect(marker,0,6*r,4*r)}
- g.fillStyle=free?'#ff7646':'#e65b27';g.fillRect(w/2-r,0,r*2,h);
+ g.fillStyle='#ff7646';g.fillRect(w/2-r,0,r*2,h);
  g.beginPath();g.moveTo(w/2-4*r,0);g.lineTo(w/2+4*r,0);g.lineTo(w/2,5*r);g.fill();
  const bar=Math.floor(beat/4)+1,bn=Math.floor(wrap(beat,4));
  by(d,'time').textContent=fmt(p*60/t.bpm)+(small.matches?'':' / '+fmt(total(d)*60/t.bpm));
@@ -1000,24 +1099,18 @@ function stopAll(){halt();run=false;highlight();if(recording)endRecording();if(!
 function mixView(enabled){
  free=enabled;
  document.querySelector('main').classList.toggle('session',free);
- $('alignment').hidden=$('blend').hidden=!free;
- const mixer=$('mixer'),reset=mixer.querySelector('.mixbottom');
- if(free)mixer.querySelector('.mixhead').append(reset);
- else mixer.insertBefore(reset,$('blend'));
- decks.forEach(d=>{
-   d.hand=null;fadeScratch(d);
-   const box=$(d.name).querySelector('.wavebox');
-   const row=$('alignment').children[d.n];
-   (free?row:box).prepend(by(d,'wave'));
-   by(d,'wave').setAttribute('aria-label',d.name+' 盘波形，拖动定位');
-   by(d,'disc').title=free?'转动唱片搓盘':'转动唱片定位';
-   d.dirty=true
- });
+ // The ear-training lesson intentionally conceals timing cues.
+ const blind=!free&&lesson===12;
+ $('alignment').hidden=blind;
+ all('.wavebox').forEach(x=>x.style.visibility=blind?'hidden':'visible');
+ for(const d of decks){
+   d.hand=null;fadeScratch(d);d.dirty=true
+ }
  crossfade(0)
 }
 function setup(index=lesson){
  if(recording)endRecording();
- mixView(false);run=done=false;lesson=index;st={};halt();highlight();save();
+ lesson=index;mixView(false);run=done=false;st={};halt();highlight();save();
  $('train').classList.add('active');$('free').classList.remove('active');
  $('catalog').innerHTML=icon('list')+' LESSON '+pad(index+1)+' / '+curriculum.length+icon('down');
  $('title').textContent=curriculum[index][0];instruction(curriculum[index][1]);$('notes').innerHTML=icon('book')+'课前讲解';
@@ -1030,7 +1123,6 @@ function setup(index=lesson){
  if(index===11)seek(A,24,false);
  if([5,6,7,8,10,12,13,14].includes(index)){seek(A,32,false);seek(B,32,false)}
  if([5,10,12].includes(index))levels(72,72);
- all('.wavebox').forEach(x=>x.style.visibility=index===12?'hidden':'visible');
  $('goal').hidden=false;progress(0);
  if(index<=1){dots();feedback(index?'命中 0 / 4':'命中 0 / 8')}
  else {readout(scores[index]?stars(scores[index]):'');feedback(scores[index]?'历史最佳':'');$('goal').hidden=!scores[index]}
@@ -1295,7 +1387,7 @@ function help(){
  <div class="installInfo"><img src="./icon-180.png" width="46" height="46" alt=""><div><b>GreenCorner Beat</b><small role="status" id="offlineState"></small></div></div>
  <p>${window.navigator?.standalone || window.matchMedia('(display-mode: standalone)').matches ? '当前已从主屏幕启动。' : '用 iPhone 的 Safari 打开，轻点「分享」→「添加到主屏幕」，开启「作为网页 App 打开」后点「添加」。'}首次从主屏幕打开时保持联网，看到「离线就绪」即可断网练习。导入的歌曲和录音仅在当前会话中可用，退出前请导出录音。</p>
  <h3>两根独立音量推子</h3><p>向上推会变响，向下拉到底会切掉干声，已送入回声和混响的声音会自然消退。先让 A 在上、B 在下，播放两盘，推高 B 再拉低 A。可以用两根手指同时操作。耳机键只改变监听，录制的仍是主混音。</p>
- <h3>自由混音</h3><p>上方两行波形共用橙色播放线，上为 A，下为 B。观察两盘的拍线是否一起经过中心，间距不同就调速度。按住唱片停住。沿外圈来回转动，或在中心标签上左右、上下推拉搓盘。动作越快音调越高，松手恢复先前的播放状态。</p>
+ <h3>对拍与搓盘</h3><p>上方两行波形共用橙色播放线，上为 A，下为 B。观察两盘的拍线是否一起经过中心，间距不同就调速度。按住唱片停住。沿外圈来回转动，或在中心标签上左右、上下推拉搓盘。动作越快音调越高，松手恢复先前的播放状态。</p>
  <p>底部横推（CROSSFADER）向左只留 A，向右只留 B。点名称回中，两盘等功率混合。竖推仍控制各盘音量，耳机预听不受横推影响。</p>
  <h3>找拍与调速</h3><p>拖动波形或转动唱片来定位。长按 CUE 存起点，轻点回到起点。手机在 BPM 面板上下拖动速度数字，桌面拖 TEMPO。＋ / − 微调位置 25 毫秒。SYNC 对齐速度和小节位置，另一盘正在播放时会启动本盘。</p>
  <h3>均衡与效果</h3><p>EQ 上下拖动调节，双击回正。FILTER 向上削低频，向下削高频。FX 页的 ECHO 是半拍回声，REVERB 是有衰减尾音的立体声混响。两项初始都关闭。LOOP 点亮后按标注拍数循环，再点一次退出。</p>
@@ -1308,7 +1400,7 @@ function freestyle(reset=false){
  if(reset){halt();mount(A,tracks[0]);mount(B,tracks[1])}
  if(reset||(!run&&noMotion()))levels(100,100);
  run=done=false;mixView(true);highlight();progress(0);
- all('.wavebox').forEach(x=>x.style.visibility='visible');toggleClick(false);
+ toggleClick(false);
  $('train').classList.remove('active');$('free').classList.add('active');
  $('catalog').innerHTML=icon('disc')+' FREE SESSION';$('notes').innerHTML=icon('book')+'操作指南';
  $('title').textContent='自由混音';instruction('选两首歌，推高下一盘，再拉低上一盘。');

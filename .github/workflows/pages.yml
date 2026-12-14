@@ -24,12 +24,12 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+      - name: Generate deployment info
+        run: bash scripts/build-info.sh
       - name: Stamp service worker cache version
         run: bash scripts/stamp-sw.sh
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-      - name: Generate deployment info
-        run: bash scripts/build-info.sh
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
