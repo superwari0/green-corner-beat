@@ -860,9 +860,14 @@ decks.forEach(d=>{
    let x=a[1]+(a[0]-e.clientX)/wave.clientWidth*(e.shiftKey?total(d):visibleBeats(d));
    seek(d,x,false);eventDJ('jog',d)
  },a=>{if(a[2]&&!d.playing)play(d,true)});
- function angle(e){let r=disc.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)}
+ function platterPoint(e){
+   const r=disc.getBoundingClientRect();
+   return {x:(e.clientX-r.left)/r.width-.5,y:(e.clientY-r.top)/r.height-.5}
+ }
  drag(disc,e=>{
-   const hand={angle:angle(e),time:e.timeStamp,resume:d.playing};
+   const {x,y}=platterPoint(e);
+   // At the spindle the angle is undefined. Use straight strokes on the label.
+   const hand={x,y,linear:free&&Math.hypot(x,y)<.23,time:e.timeStamp,resume:d.playing};
    if(free){
      if(!d.track.data)return;
      init();play(d,false)
@@ -870,7 +875,19 @@ decks.forEach(d=>{
    return d.hand=hand
  },(e,hand)=>{
    if(!hand||d.hand!==hand)return;
-   const rad=angle(e),beats=delta(rad-hand.angle,TAU)*4/TAU;
+   const {x,y}=platterPoint(e);
+   let beats;
+   if(hand.linear){
+     const dx=x-hand.x,dy=y-hand.y;
+     if(!hand.axis){
+       if(Math.hypot(dx,dy)<.01)return;
+       hand.axis=Math.abs(dx)>Math.abs(dy)?'x':'y'
+     }
+     beats=2*(hand.axis==='x'?dx:dy)
+   }else{
+     beats=delta(Math.atan2(y,x)-Math.atan2(hand.y,hand.x),TAU)*4/TAU
+   }
+   hand.x=x;hand.y=y;
    if(!beats)return;
    if(free){
      scratch(d,beats,e.timeStamp-hand.time);
@@ -878,7 +895,7 @@ decks.forEach(d=>{
      if(d.loop&&(x<d.start||x>=d.start+d.loop))setLoop(d,0);
      d.pos=wrap(x,total(d));d.dirty=true
    }else{seek(d,position(d)+beats,false);d.hand=hand}
-   hand.angle=rad;hand.time=e.timeStamp;
+   hand.time=e.timeStamp;
    eventDJ('jog',d)
  },hand=>{
    if(!hand||d.hand!==hand)return;
@@ -950,10 +967,10 @@ const curriculum=[
  ['踩在第一拍进歌','B 盘已经同速。数到下一小节的 <strong>第 1 拍</strong>，点 B 盘播放。','对拍有两件事。速度一致，鼓声还要在同一瞬间落下。两盘一起数「一」能让小节也对齐。','看 A 盘的四格指示灯。先数一轮，下一轮第一拍点 B 盘播放。也可以按 W。','两脚鼓声前后紧挨像「哒哒」，通常是对拍有偏差。误差小于 140 毫秒就算通过。'],
  ['修正重叠的鼓点','两盘同速，B 盘稍微落后。连点 B 盘 <strong>＋</strong>，让偏差小于 30 ms。','两首歌的鼓像回声一样分开，但距离一直不变，说明速度相同，只需要微调位置。','速度杆下方的 ＋ 让B盘往前走 25 毫秒，− 往后退。听鼓声从两下收成一下，再保持两秒。','如果刚调好又分开，需要先修正速度。真实唱机可用轻推或轻压盘面做同样的修正。'],
  ['预听下一首','主混音只有 A。点 <strong>B 盘耳机</strong>，听满 4 拍，再点一次返回。','耳机预听让你在切歌前检查下一首。B 推子在底部时，B 盘仍在转，观众只听到 A。','点亮耳机后，本机扬声器切到单盘信号。录音始终保留主混音。先分辨 B 盘的高音，再关掉预听。','这里用单路切换模拟预听。现场要把监听和主输出分到声卡的不同通道，先检查路由。'],
- ['双推子交接','先用 4 拍推高 B，再用 4 拍拉低 A。让声音平稳交接。','A、B 有独立的通道音量推子。向上推就变响，向下拉到底即静音，唱片照常转动。','先让 A 保持在顶部。数四拍把 B 从 0% 推到 100%，再数四拍把 A 从 100% 拉到 0%。也可以用两根手指同时交接。','两首都在高位时注意总电平。避免两个推子同时接近底部，否则声音会中断。'],
+ ['双推子交接','先用 4 拍推高 B，再用 4 拍拉低 A。让声音平稳交接。','A、B 有独立的通道音量推子。向上推就变响，拉到底会切掉干声，唱片照常转动。','先让 A 保持在顶部。数四拍把 B 从 0% 推到 100%，再数四拍把 A 从 100% 拉到 0%。也可以用两根手指同时交接。','两首都在高位时注意总电平。避免两个推子同时接近底部，否则声音会中断。'],
  ['交换低频','将 B 盘 LOW 旋钮向下拖到底，先给 A 的贝斯留位置。','均衡器 EQ 可以把声音分频处理。LOW 控制底鼓和贝斯，MID 影响电钢，HIGH 控制镲片的亮度。','先削掉 B 的低频，推高 B。把 A 的 LOW 降到底，再双击 B 的 LOW 回正，最后拉低 A。','两条贝斯一起会抢空间。在小节第一拍交换低频，交接会更清楚。'],
  ['循环一小节','点亮 <strong>A 盘 LOOP 4</strong>，听它重复两个循环，再点一次退出。','Loop 让一段音乐重复播放。数字按拍计算，4 拍是一小节，8 拍是两小节。','本台会把循环吸附到节拍网格。观察 A 盘的 BAR 倒回原位，听旋律的句尾怎样接回句首。','发现下一首还没准备好，可以循环鼓组较简单的一段争取时间。离开循环时数好下一段的第一拍。'],
- ['用回声收尾','向上拖 A 盘 FILTER 至 HP 60 以上，先抽掉低频。','高通 HP 会削弱低频，低通 LP 会削弱高频。ECHO 会让原声在半拍后出现逐渐变轻的重复。','把 A 的低音滤掉，在 FX 打开 A 的 ECHO，再暂停 A。保留两拍，最后下拉 A 音量。','如果拉低音量太早，回声也会被切掉。平常换歌时两种效果都默认关闭。'],
+ ['用回声收尾','向上拖 A 盘 FILTER 至 HP 60 以上，先抽掉低频。','高通 HP 会削弱低频，低通 LP 会削弱高频。ECHO 会让原声在半拍后出现逐渐变轻的重复。','把 A 的低音滤掉，在 FX 打开 A 的 ECHO，再暂停 A。保留两拍，最后下拉 A 音量。','暂停和拉低竖推都会保留回声尾音。拉到底时唱片仍在播放，推回去就能听到当前进度。'],
  ['听懂乐句边界','A 从第 7 小节开始。等它进入 <strong>第 9 小节</strong>，点 B 盘播放。','舞曲常以 8、16 或 32 小节组成乐句，但要用耳朵确认。这些曲子每 8 小节都有一次明显的编排变化。','数「七、二、三、四，八、二、三、四」，下一拍启动 B。听第 8 小节末的鼓花和渐强声。','让一首主旋律开始时另一首仍是鼓组前奏，可以减少旋律冲突。错过窗口会自动给你下一次机会。'],
  ['闭眼听鼓','波形已隐藏。听 B 盘是早了还是晚了，用 <strong>B 盘 − / ＋</strong> 让两下鼓合成一下。','速度已经相同，这次只凭耳朵判断。鼓声之间的距离变小，说明你推对了方向。','先试两下 ＋。如果回声更明显就反向试 −。误差小于 30 毫秒保持两秒过关。','声音接近后，听拍手声的边缘。蓝牙设备可能增加按键到听见声音的延迟，练习建议用扬声器或有线耳机。'],
  ['混响空间','在 FX 打开 A 盘 REVERB，听 4 拍，再暂停 A 听尾音。','混响把许多细密反射叠加起来，让电钢像在房间里演奏。回声有清晰重复，混响呈连续衰减。','听满四拍再暂停 A。让声音自然消散约两秒，关闭 REVERB，再播放同一段对比。','混响可以修饰短促的和弦。底鼓、贝斯容易变浑浊，用之前也可以先削一点 LOW。'],
@@ -1187,7 +1204,7 @@ function updateLesson(now){
   else if(st.phase===2&&!A.playing&&A.fx){st.phase=3;st.at=now;progress(.75);instruction('等回声延续两拍，再把 A 盘音量拉到底。');readout('留两拍')}
   else if(st.phase===3&&now-st.at>=b*2){
     if(!st.allowed){st.allowed=true;st.early=A.level<5;highlight('level0');readout('拉低 A')}
-    if(A.level<=3&&B.playing&&B.level>0)finish(st.early?2:3,st.early?'尾音切得有点早，下次试试再等两拍。':'回声散去，B 盘自然接管。回听时留意尾音有没有盖住新歌。')
+    if(A.level<=3&&B.playing&&B.level>0)finish(st.early?2:3,st.early?'竖推拉得有点早，下次等满两拍再拉。':'回声散去，B 盘自然接管。回听时留意尾音有没有盖住新歌。')
   }
  }
 
@@ -1278,7 +1295,7 @@ function help(){
  <div class="installInfo"><img src="./icon-180.png" width="46" height="46" alt=""><div><b>GreenCorner Beat</b><small role="status" id="offlineState"></small></div></div>
  <p>${window.navigator?.standalone || window.matchMedia('(display-mode: standalone)').matches ? '当前已从主屏幕启动。' : '用 iPhone 的 Safari 打开，轻点「分享」→「添加到主屏幕」，开启「作为网页 App 打开」后点「添加」。'}首次从主屏幕打开时保持联网，看到「离线就绪」即可断网练习。导入的歌曲和录音仅在当前会话中可用，退出前请导出录音。</p>
  <h3>两根独立音量推子</h3><p>向上推会变响，向下拉到底会切掉干声，已送入回声和混响的声音会自然消退。先让 A 在上、B 在下，播放两盘，推高 B 再拉低 A。可以用两根手指同时操作。耳机键只改变监听，录制的仍是主混音。</p>
- <h3>自由混音</h3><p>上方两行波形共用橙色播放线，上为 A，下为 B。观察两盘的拍线是否一起经过中心，间距不同就调速度。按住唱片停住，来回转动搓盘，转得越快音调越高，松手恢复先前的播放状态。</p>
+ <h3>自由混音</h3><p>上方两行波形共用橙色播放线，上为 A，下为 B。观察两盘的拍线是否一起经过中心，间距不同就调速度。按住唱片停住。沿外圈来回转动，或在中心标签上左右、上下推拉搓盘。动作越快音调越高，松手恢复先前的播放状态。</p>
  <p>底部横推（CROSSFADER）向左只留 A，向右只留 B。点名称回中，两盘等功率混合。竖推仍控制各盘音量，耳机预听不受横推影响。</p>
  <h3>找拍与调速</h3><p>拖动波形或转动唱片来定位。长按 CUE 存起点，轻点回到起点。手机在 BPM 面板上下拖动速度数字，桌面拖 TEMPO。＋ / − 微调位置 25 毫秒。SYNC 对齐速度和小节位置，另一盘正在播放时会启动本盘。</p>
  <h3>均衡与效果</h3><p>EQ 上下拖动调节，双击回正。FILTER 向上削低频，向下削高频。FX 页的 ECHO 是半拍回声，REVERB 是有衰减尾音的立体声混响。两项初始都关闭。LOOP 点亮后按标注拍数循环，再点一次退出。</p>

@@ -20,14 +20,19 @@ cat >info/index.html <<EOF
 <title>GreenCorner Beat · 部署信息</title>
 <pre id="info">$(cat info/version.txt)</pre>
 <script>
-window.addEventListener('pageshow', async () => {
+async function refreshVersion() {
+  if (document.hidden) return;
   try {
     const response = await fetch('./version.txt?t=' + Date.now(), {cache: 'no-store'});
     if (response.ok) document.getElementById('info').textContent = await response.text();
   } catch {
     // Leave the embedded deployment details in place when offline.
   }
-});
+}
+window.addEventListener('pageshow', refreshVersion);
+window.addEventListener('online', refreshVersion);
+document.addEventListener('visibilitychange', refreshVersion);
+setInterval(refreshVersion, 60000);
 </script>
 </html>
 EOF
