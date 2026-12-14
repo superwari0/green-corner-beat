@@ -1,0 +1,1215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14971c">
+<meta name="description" content="用 6 首原创 Jazzy House 和 15 关实操课程，练习打拍、对拍、切歌和混音。">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GreenCorner Beat">
+<title>GreenCorner Beat · Jazzy House</title>
+<style>:root{--green:#118c24;--a:#0c7129;--brand:#14971c;--ink:#15271a;--paper:#fcfaee;--body:#f3f2e5;--line:#c6cabc;--muted:#586959;--gold:#ffd25a;--mono:ui-monospace,"SFMono-Regular",Menlo,monospace;--pad:clamp(14px,1.7vw,26px);--space:clamp(12px,1.85vh,20px);color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;color:var(--ink);min-height:100%;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,"PingFang SC",sans-serif}
+body{background:var(--brand);padding:env(safe-area-inset-top) max(12px,env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));-webkit-font-smoothing:antialiased}
+#paper{position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 51% 1%,#21be260d,#01431624),url("data:image/svg+xml,%3Csvg viewBox='0 0 162 162' width='162' height='162' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.11'/%3E%3C/svg%3E")}
+button,input{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
+button{display:inline-flex;gap:7px;align-items:center;justify-content:center;border:0;border-radius:9px;height:40px;padding:0 12px;line-height:1.1;font-weight:640;font-size:14px;white-space:nowrap;background:none;transition:filter .15s,box-shadow .15s}
+button:active{transform:translateY(1px);filter:brightness(.9)}
+button:disabled{opacity:.65}
+:focus-visible{outline:3px solid #ec8e31;outline-offset:3px}
+button,main,header{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+h1,h2,h3,p{margin:0}svg{width:19px;height:19px;flex-shrink:0;vertical-align:middle;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.85}
+[hidden]{display:none!important}
+.spread,.row,.identity,nav,.deckHead,.barline,.transport,.track,#exercise,.targets,.dots,#levels,.meter,.hardware,.bump,#tabs,.strip,.fader,.pitch,.side,.mixbottom{display:flex;align-items:center}
+.row,.identity{gap:10px}.spread,.deckHead,.barline{justify-content:space-between}
+.wrap{width:min(96%,1250px);margin:0 auto}
+.mast{color:var(--paper);height:clamp(78px,10.5vh,108px);gap:16px}
+.logo{width:48px;height:50px;stroke:none}
+h1{font:bold clamp(25px,2.2vw,34px)/1 "Helvetica Neue",Helvetica,Arial;letter-spacing:-1.5px;font-weight:850}
+h1 em{font:bold italic 1.08em/1 Georgia,serif;letter-spacing:-.06em}
+.identity p{font:500 12px/1.2 var(--mono);letter-spacing:.012em;margin-top:5px}
+nav{background:#0a6e1f8f;padding:4px;border-radius:50px;gap:1px}
+nav button{font-size:15px;color:var(--paper);padding-inline:21px;border-radius:50px}
+nav .active{color:var(--a);background:var(--paper);box-shadow:0 1px 3px #08190622}
+.master{gap:5px}.master button{width:40px;padding:0}#help{margin-left:16px}#help svg{width:25px;height:25px}
+#volume{appearance:none;width:105px;background:transparent;--pct:60%;height:30px;margin:0}
+#volume::-webkit-slider-runnable-track{background:linear-gradient(90deg,#fffcea var(--pct),#ffffff50 var(--pct));height:5px;border-radius:8px}
+#volume::-webkit-slider-thumb{appearance:none;width:14px;height:14px;background:var(--paper);box-shadow:0 1px 4px #0c391963;border-radius:50%;margin-top:-4.5px}
+main{background:var(--paper);border:1px solid #27451ee8;box-shadow:0 5px 0 #174b1d,0 13px 28px #063f1827;border-radius:22px;overflow:hidden}
+#lesson{display:grid;grid-template-columns:1fr auto;gap:20px;position:relative;align-items:center;border-bottom:1px solid #adb6a3;padding:clamp(15px,2.2vh,25px) var(--pad) clamp(16px,2.4vh,26px);background:#fffdf2}
+.copy .row{gap:12px}#catalog,#notes{height:29px;gap:6px;font-size:13px}
+#catalog{background:#d6f1c7;color:#115d25;font:700 13px var(--mono);border-radius:6px;padding:0 10px}#catalog svg,#notes svg{width:16px;height:16px}#notes{color:var(--muted);padding:0 3px}
+h2{font-size:clamp(23px,2vw,30px);letter-spacing:-.03em;line-height:1.23}
+#title{margin:8px 0 5px}#instruction{font-size:16px;color:#475846;line-height:1.48}#instruction strong{color:var(--a)}
+#exercise{gap:clamp(18px,2.65vw,42px)}
+#goal{text-align:center;min-width:135px}.targets{gap:11px;justify-content:center}
+.target{border-radius:100%;color:#45624c;background:#fffef7;border:1.5px solid #a3b29d;display:grid;place-items:center;font:700 17px var(--mono);width:38px;height:38px}
+.target:first-child{color:var(--a);border-color:var(--a);background:#e2f1d9}.target.hit{color:white;background:var(--a);border-color:transparent;transform:scale(1.12)}
+.readout{font-weight:800;font-size:21px;color:var(--a)}#feedback{margin-top:6px;font-size:13px;min-height:19px;color:var(--muted);font-variant-numeric:tabular-nums}
+.primary,.transport button.play{background:var(--green);color:#fffff6;border:1px solid #146522;box-shadow:0 3px 0 #164b21,inset 0 1px 0 #ffffff32}
+#action{padding-inline:24px;height:55px;border-radius:13px;font-size:18px;min-width:155px;font-weight:720}
+#action svg{width:21px;height:21px}#coachLine{position:absolute;bottom:0;left:0;width:100%;height:4px;background:#27a439;transition:transform .12s;transform:scaleX(0);transform-origin:left}
+#station{display:grid;grid-template-columns:minmax(0,1fr) 25% minmax(0,1fr);background:var(--body)}
+.deck{display:flex;flex-direction:column;gap:var(--space);padding:var(--pad);min-width:0;--tone:var(--green);background:linear-gradient(145deg,#f9f9ef,#efefe0)}
+#B{--tone:#f5bf35;background:linear-gradient(220deg,#f9f9ef,#efefe0)}.deckHead{gap:11px}
+.letter,.strip:before{font:800 22px Arial;background:var(--tone);color:white;border-radius:8px;height:41px;aspect-ratio:1;display:grid;place-items:center;flex:none}
+#B .letter{color:var(--ink)}
+.song{min-width:0;flex:1;text-align:left;display:block;padding:0;height:auto}
+.track{gap:5px}.track b{font-size:clamp(17px,1.5vw,22px);letter-spacing:-.035em;font-weight:750;overflow:hidden;text-overflow:ellipsis}
+.track svg{width:15px;height:15px}.song small{display:block;color:var(--muted);font-size:13px;margin-top:4px;overflow:hidden;text-overflow:ellipsis;line-height:1.3;font-weight:480}
+.tempo{display:flex;gap:5px;align-items:baseline;font:bold clamp(21px,2.1vw,29px)/1 var(--mono);letter-spacing:-.065em}
+.tempo small,.side small,.pitch small,.dialwrap small,#vu small,.mixhead,.signature{font:700 12px/1.1 var(--mono);letter-spacing:.08em;color:#526251}
+.wavebox{position:relative;background:#e2ead6;border:1px solid #adbaa6;border-radius:10px;overflow:hidden;box-shadow:inset 0 1px 3px #17341118}
+.wave{display:block;width:100%;height:clamp(46px,6.5vh,74px);touch-action:none;cursor:ew-resize}
+.barline{font:12px var(--mono);color:#40513c;padding:5px 9px 4px;border-top:1px solid #9aa89780}
+.dots{gap:4px}.dots i{width:11px;height:5px;border-radius:2px;background:#bdc8b5}.dots i.on{background:var(--a)}
+.hardware{gap:2%;justify-content:space-between;margin-block:auto;min-height:210px}
+.side,.pitch,.strip,.fader{flex-direction:column;gap:6px}.side{width:17%;gap:12px}
+.strip{width:100%}.strip button,.transport button,.surface{background:linear-gradient(#fffef5,#f8f6e8);border:1px solid #b6beac;box-shadow:0 2px 0 #b3b8a7,inset 0 1px white;color:#233426}
+.side button{width:100%;height:clamp(30px,4.1vh,38px);font-size:13px;font-weight:700;padding:0;border-radius:7px}
+.fxbox button{font:700 12px var(--mono);letter-spacing:-.03em}
+.fxbox button.lit,.loopbox button.lit,.transport button.lit{background:#134226;color:#eaffd9;box-shadow:0 2px 0 #061b10;border-color:#0b3f17}
+.pitch{width:16%;gap:8px}
+.platter{width:min(62%,32vh,315px);position:relative;aspect-ratio:1;border-radius:50%;background:#101010;touch-action:none;cursor:grab;box-shadow:0 0 0 2px #1e251f,0 0 0 4px #babfae,0 0 0 6px #d7d9c9,0 8px 10px #19241245;flex:none}
+.platter:active{cursor:grabbing}.disc,.needle,.label{position:absolute;pointer-events:none;border-radius:50%;inset:0;width:100%;height:100%}
+.needle{will-change:transform}.needle:before{content:'';display:block;width:2.5px;height:11%;margin:2.5% auto 0;background:#f7f4e6;border-radius:5px}
+.label{top:27%;left:27%;width:46%;height:46%;box-shadow:0 0 0 2px #0d120e,0 0 0 3px #ffffff33}
+.pitch output,.fader output{font:700 12px/1.2 var(--mono)}
+.bump{gap:4px}.bump button{width:28px;height:30px;padding:0;font-size:18px}
+.pitchRail,.rail{width:100%;position:relative;touch-action:none;cursor:ns-resize}
+.pitchRail{height:clamp(120px,18vh,194px)}
+.pitchRail:before,.ruler{content:'';position:absolute;inset:6px 10%;background:repeating-linear-gradient(#858e7c 0 1px,transparent 1px 10%);border-bottom:1px solid #858e7c;mask:linear-gradient(90deg,#000 16%,transparent 16% 84%,#000 84%);-webkit-mask:linear-gradient(90deg,#000 16%,transparent 16% 84%,#000 84%)}
+.pitchRail:after,.rail:after{content:'';position:absolute;left:50%;transform:translateX(-50%);height:auto;top:6px;bottom:6px;width:7px;background:#27342a;box-shadow:0 1px white,inset 0 1px 4px black;border-radius:7px}
+.pitchRail i,.handle{position:absolute;z-index:1;left:50%;transform:translate(-50%,-50%);display:block;border-radius:5px;background:linear-gradient(#474e46,#282e27 42%,#151915 45%,var(--hi,#f6f4e0) 45% 55%,#1c211b 55%,#323931);border:1px solid #131713;box-shadow:0 2px 3px #1e231d55,0 3px 5px #0003,inset 0 1px #848c83;width:51%;height:21px}
+.transport{gap:8px}.transport button{flex:1;padding:0 6px;height:clamp(41px,5.65vh,54px);font-size:14px;font-weight:730;letter-spacing:.025em}
+.transport button.play{flex:1.28}.play svg{width:24px;height:24px}.transport .listen{flex:0 0 15%}
+#mixer{background:linear-gradient(155deg,#e4e7d9,#dfe2d3);border-inline:1px solid #b1b9ab;display:flex;flex-direction:column;gap:12px;padding:var(--pad) clamp(13px,1.5vw,22px) 16px;box-shadow:inset 1px 0 #f9fbec,inset -1px 0 #f9fbec;justify-content:space-between}
+.mixhead{letter-spacing:.18em;color:#374937;font-size:14px}
+.screw{width:11px;height:11px;border-radius:50%;border:1px solid #9da495;background:linear-gradient(135deg,#c3cabb 42%,#80887d 43% 57%,#d3d7cb 57%);box-shadow:0 1px white}
+#equalizer{display:flex;align-items:center;justify-content:space-evenly;position:relative}
+.eqcol{width:50%;gap:8px}
+.dialwrap{position:relative;cursor:ns-resize;display:grid;place-items:center;touch-action:none}
+.knob{position:relative;display:grid;place-items:center;width:clamp(45px,6.1vh,64px);aspect-ratio:1;border-radius:50%;background:conic-gradient(from 220deg,#929d8c 0 var(--from),#0a8d2b var(--from) var(--to),#929d8c var(--to) 280deg,transparent 280deg)}
+.knob:before{content:'';position:absolute;inset:2px;background:#e5e8da;border-radius:100%}
+.cap{position:absolute;inset:6px;background:linear-gradient(145deg,#424a40,#202620 72%);box-shadow:0 0 0 1px #111810,0 3px 4px #1119,inset 0 1px 1px #9da596;border-radius:50%}
+.cap:before{content:'';position:absolute;width:3px;left:calc(50% - 1.5px);height:36%;background:var(--paper);top:1px;border-radius:4px}
+.dialwrap small{font-size:11px;letter-spacing:.035em;margin-top:-3px;white-space:nowrap}
+#levels{position:relative;justify-content:space-evenly;gap:8px;border-top:1px solid #b3bba9;padding-top:12px;flex:1}
+.fader{width:29%;height:100%;gap:5px;min-height:148px;justify-content:space-around;--hi:#53e974}
+#fader1{--hi:var(--gold)}.fader b{font:bold 15px Arial}
+.rail{flex:1;min-height:117px}.ruler{inset:14px 5%}.rail:after{top:10px;bottom:10px;width:8px}
+.handle{height:28px;width:72%;max-width:48px;top:calc(14px + var(--pos) * 1 - var(--trim,14px))}
+#vu{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;align-self:stretch}
+#vu small{font-size:10px}.meter{height:78%;gap:5px;min-height:94px}
+.led{position:relative;width:8px;height:100%;background:#b2bfaa;mask:repeating-linear-gradient(to top,#000 0 3%,transparent 3% 4%);-webkit-mask:repeating-linear-gradient(to top,#000 0 3%,transparent 3% 4%)}
+.led i{position:absolute;inset:0;background:linear-gradient(to top,#147329,#1eae37 65%,#eeae0c 80%,#ef5731 94%);clip-path:inset(100% 0 0)}
+.db{display:flex;flex-direction:column;justify-content:space-between;text-align:center;font:10px var(--mono);height:100%;color:#56654d}
+.mixbottom{justify-content:center}.mixbottom button{border:1px solid #a2af9b;font:600 12px var(--mono);height:30px}
+#bank{display:none}
+footer{border-top:1px solid #b4bcac;min-height:56px;padding:6px calc(var(--pad) - 6px);gap:10px}
+footer button{color:#445342;font-weight:560;font-size:14px;padding:0 7px}
+footer button svg{width:17px}#rec i{background:#e65a3c;width:10px;height:10px;border-radius:50%}#rec.live{color:#be3d27}#rec.live i{border-radius:1px}
+.signature{margin-inline:auto;display:flex;align-items:center;gap:13px;color:#294e31}.signature span{font-weight:500;letter-spacing:.04em}
+#metro.lit{background:#dfefd4}
+.hint{animation:breathe 1.45s ease-in-out infinite;border-radius:8px}@keyframes breathe{50%{box-shadow:0 0 0 3px #f3ac22,0 0 14px #f9c32296}}
+dialog{border:none;border-radius:20px;background:var(--paper);color:var(--ink);padding:0;width:min(565px,95vw);max-height:86dvh;box-shadow:0 18px 60px #03170555;overscroll-behavior:contain}
+dialog::backdrop{background:#06240d96;backdrop-filter:blur(6px)}
+.modalHead{padding:13px 18px;position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);z-index:2}.modalHead h2{font-size:21px}
+#content{padding:18px 22px 24px;line-height:1.65}
+#content p{margin:6px 0 17px;color:#425342}
+#content h3{font-size:16px;color:var(--a)}
+#content .lessonItem{width:100%;height:47px;gap:13px;justify-content:flex-start;border-bottom:1px solid #c1cbb76e;font-size:15px}
+.lessonItem span:last-child{margin-left:auto}.lessonItem.current{background:#dcefce}
+.stars{color:var(--green);letter-spacing:2px}.muted,.mono{font:14px var(--mono);color:#678268}
+.trackrow{border-bottom:1px solid #c7cebe;padding:10px 0;gap:10px}
+.trackrow .art{height:52px;width:52px;border-radius:50%}.desc{min-width:0;flex:1;overflow-wrap:anywhere;line-height:1.4}.desc b{display:block}.desc small{font-size:13px;color:var(--muted)}
+#content input{width:84px;background:white;padding:6px;border:1px solid var(--line);border-radius:8px}
+audio{width:100%}
+#toast{position:fixed;z-index:5;bottom:max(26px,env(safe-area-inset-bottom));left:50%;width:max-content;max-width:90%;transform:translateX(-50%);background:#183b26;color:white;box-shadow:0 3px 14px #0003;padding:10px 16px;line-height:1.5;border-radius:10px;opacity:0;transition:opacity .17s;pointer-events:none;font-size:14px}
+#toast.show{opacity:1}
+@media(hover:hover){button:hover{filter:brightness(.94)}.master button:hover,nav button:not(.active):hover{background:#ffffff1a}footer button:hover,.lessonItem:hover,#notes:hover{background:#e5efdd}}
+@media(max-width:1080px){.wrap{width:99%}.deck{padding:13px}#station{grid-template-columns:38% 24% 38%}.signature span{display:none}.tempo{flex-direction:column;align-items:flex-end;gap:1px}.tempo small{font-size:10px}.deckHead{gap:7px}.song small{font-size:12px}.fxbox button{font-size:11px}.bump button{width:23px}.transport button{font-size:12px}.transport{gap:5px}nav button{padding-inline:14px}.deck .letter{height:36px}.pitch small{font-size:10px}}
+@media(min-width:871px) and (max-height:840px){:root{--space:12px;--pad:16px}.mast{height:72px}#lesson{padding-block:12px}#title{margin:6px 0 3px}#mixer{gap:8px;padding-block:14px}.knob{width:clamp(39px,5.8vh,49px)}.eqcol{gap:5px}.hardware{min-height:196px}.side{gap:8px}.side button{height:29px}.rail{min-height:98px}.fader{min-height:136px}footer{min-height:48px;padding-block:4px}.platter{width:min(61%,29vh)}}
+@media(max-width:870px){
+ :root{--pad:12px;--space:9px}
+ body{padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right));padding-bottom:max(9px,env(safe-area-inset-bottom))}
+ .wrap{width:min(100%,580px)}
+ .mast{display:grid;grid-template-columns:1fr auto;grid-template-areas:"logo settings" "nav nav";gap:9px;height:auto;padding:12px 3px}
+ .identity{grid-area:logo;gap:8px}.identity p{font-size:10px;letter-spacing:.015em;margin-top:3px}.logo{width:34px;height:36px}
+ h1{font-size:clamp(20px,5.8vw,26px);letter-spacing:-1.15px}
+ .master{grid-area:settings;gap:1px}.master button{width:36px;height:36px}#help{margin:0}#help svg{height:22px;width:22px}
+ #volume{width:clamp(40px,11vw,70px);margin-right:3px}
+ nav{grid-area:nav;padding:3px}nav button{flex:1;height:33px;font-size:14px;gap:6px}nav svg{width:17px;height:17px}
+ main{border-radius:16px;box-shadow:0 3px 0 #14511f,0 9px 17px #0b411c30}
+ #lesson{display:flex;flex-direction:column;gap:9px;padding:10px 13px 12px}
+ .copy{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 9px}
+ .copy .row{display:contents}#catalog{height:28px;font-size:11px;gap:4px;padding:0 7px;grid-column:1;grid-row:1}
+ #catalog svg{width:13px}#catalog .list{display:none}#notes{font-size:0;gap:0;position:absolute;right:-4px;top:-4px;width:36px;height:36px;padding:0}#notes svg{width:19px;height:19px}
+ #title{font-size:clamp(16px,4.6vw,21px);line-height:1.28;margin:0 25px 0 0;grid-column:2;grid-row:1}
+ #instruction{grid-column:1/-1;font-size:14px;line-height:1.4}
+ #exercise{justify-content:space-between;gap:6px;min-height:45px}
+ #goal{min-width:0;flex:1}.targets{gap:8px}.target{width:26px;height:26px;font-size:13px}
+ #feedback{margin-top:3px;font-size:12px;min-height:16px;line-height:1.35}
+ .readout{font-size:17px}#action{height:44px;flex:1;max-width:52%;min-width:118px;padding:0 9px;font-size:16px;border-radius:11px}
+ #action:only-child,#goal[hidden]+#action{max-width:100%}
+ #station{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto}
+ #A{grid-column:1;grid-row:1;border-right:1px solid #c4c9ba}#B{grid-column:2;grid-row:1}
+ .deck{padding:12px clamp(7px,2.15vw,12px) 13px;gap:10px}
+ .deckHead{display:grid;grid-template-columns:26px minmax(0,1fr);gap:1px 6px}
+ .deckHead .letter{height:26px;width:26px;font-size:16px;border-radius:6px;grid-row:1/3}
+ .song{display:block;grid-column:2}.track{gap:3px;justify-content:space-between}.track b{font-size:clamp(13px,3.75vw,18px);line-height:1.25}
+ .song small{display:none}.tempo{grid-column:2;align-items:baseline;flex-direction:row;font:700 13px/1.15 var(--mono);letter-spacing:-.04em;color:#466249;gap:4px}.tempo small{font-size:10px}
+ .wave{height:clamp(30px,4.4svh,45px)}.wavebox{border-radius:7px}.barline{font-size:10px;padding:3px 5px}.dots{gap:2px}.dots i{width:5px;height:4px}
+ .hardware{min-height:0;justify-content:center;margin:3px 0}
+ .platter{width:min(86%,18.3svh,187px);box-shadow:0 0 0 1px #172718,0 0 0 2px #afb8aa,0 0 0 3px #d1d4c6,0 4px 7px #00150442}
+ .needle:before{width:2px}.side{display:none}
+ .transport{gap:4px;display:grid;grid-template-columns:1.15fr .97fr 1.15fr .87fr}
+ .transport button,.transport .play,.transport .listen{padding:0;min-width:0;height:39px;font-size:clamp(10px,2.8vw,13px);border-radius:7px;letter-spacing:-.02em}
+ .play svg{width:20px;height:20px}.listen svg{width:17px;height:17px}
+ #mixer{grid-column:1/-1;grid-row:2;display:block;padding:10px 6px;background:#e5e8da;border:0;border-top:1px solid #b7bfaf}
+ .mixhead,.mixbottom,#vu{display:none}
+ #levels{justify-content:space-between;gap:6px;border:0;padding:0;align-items:stretch;min-height:159px}
+ #bank{display:block;flex:1;min-width:0}
+ #tabs{border-radius:8px;padding:2px;background:#cdd5c7;gap:1px}
+ #tabs button{flex:1;min-width:0;height:29px;font:bold 12px var(--mono);letter-spacing:.025em;border-radius:6px;padding:0 4px;color:#415044}
+ #tabs button.on{background:var(--paper);box-shadow:0 1px 3px #18281333;color:var(--a)}
+ #units{display:flex;flex-direction:column;gap:4px;justify-content:space-around;padding-top:5px}
+ #units .strip{display:flex;flex-direction:row;align-items:center;justify-content:space-around;width:100%;height:59px;gap:4px}
+ #units .strip:before{content:'A';font-size:12px;border-radius:5px;height:20px;background:var(--green);color:white}
+ #units .strip[id$="1"]:before{content:'B';color:var(--ink);background:var(--gold)}
+ #units .dialwrap{width:21%;height:100%;gap:0}
+ #units .dialwrap small{font-size:10px;letter-spacing:-.04em}
+ .knob{width:clamp(34px,10.45vw,45px)}
+ .cap{inset:5px}.cap:before{width:2px;left:calc(50% - 1px)}
+ .fader{flex:none;width:clamp(45px,14.5vw,71px);height:auto;min-height:0;gap:4px}
+ .fader output{font-size:11px}.rail{min-height:102px}.handle{width:78%}
+ .strip>small{display:none}.strip>button{padding-inline:4px;flex:1;height:45px}
+ .pitchRail{flex:1;background:#fbfbef;border:1px solid #afbba7;border-radius:8px;display:grid;place-items:center;height:45px}
+ .pitchRail:before{display:none}.pitchRail i{display:none}
+ .pitchRail:after{content:attr(data-tempo);font:bold 16px var(--mono);background:none;box-shadow:none;width:auto;position:static;transform:none}
+ .bump button{height:43px;width:clamp(34px,10vw,47px)}
+ .pitch output{font-size:11px}
+ footer{gap:2px;min-height:44px;padding:2px 5px}
+ footer button{padding:0 5px;gap:4px;font-size:12px}footer button svg{width:16px}
+ .signature{display:none}#stop span{font-size:0}#stop span:after{content:'停止';font-size:12px}#stop{gap:0}#stop svg{margin-right:3px}
+ #again{font-size:0;gap:0;width:35px}#again svg{width:18px;height:18px}
+ .trackrow{gap:7px}.trackrow button{font-size:13px;padding:0 7px}.trackrow .art{width:36px;height:36px}.desc b{font-size:14px}.desc small{font-size:11px}
+ #content{padding:14px 15px 20px;font-size:15px}.modalHead h2{font-size:19px}.modalHead{padding:8px 12px}
+ #content .lessonItem{font-size:14px;padding-inline:5px;gap:9px}#content .stars{font-size:13px;letter-spacing:0}
+}
+@media(max-width:375px){
+ #volume{display:none}.deck{padding-inline:6px}.transport{gap:3px}.barline{padding-inline:3px}.track svg{width:11px}
+ #levels{gap:2px}.fader{width:43px}#units .strip{gap:2px}.pitch output{display:none}.dots{display:none}
+ #title{font-size:15px}#instruction{font-size:13px}.meter{display:none}
+ footer button{font-size:11px;padding:0 3px}#stop span:after{display:none}#rec.live{font-size:10px}
+}
+@media(max-width:870px) and (max-height:760px){
+ .mast{padding-block:7px;gap:6px}.deck{gap:7px;padding-block:9px 11px}#lesson{gap:6px;padding-block:8px}
+ #mixer{padding-block:7px}.platter{width:min(81%,17svh)}#units .strip{height:55px}#levels{min-height:145px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.hint{animation:none;outline:2px solid #ee8a25}}
+@media(max-width:870px){
+ #lesson{align-items:stretch}
+ #exercise{width:100%;gap:16px}
+ #action{height:43px}
+ #goal{min-width:132px}
+ .targets{gap:7px}
+ .deck{padding-block:9px 11px;gap:8px}
+ .mast{padding-block:9px;gap:7px}
+ #mixer{padding-block:7px}
+ .barline{min-height:18px}
+ .platter{width:min(84%,17.5svh,182px)}
+}
+@media(max-width:870px) and (max-height:807px){
+ .mast{padding-block:7px;gap:6px}
+ #lesson{gap:6px;padding-block:8px 9px}
+ #units .strip{height:54px}
+ #levels{min-height:143px}
+ .platter{width:min(82%,16.8svh)}
+}
+@media(max-width:870px) and (max-height:710px){
+ .mast{gap:4px;padding-block:5px}
+ .deck{padding-block:6px 9px;gap:6px}
+ .platter{width:min(76%,15.5svh)}
+ .wave{height:27px}
+ #units .strip{height:51px}
+ #units{gap:2px}
+ .knob{width:34px}
+ .rail{min-height:93px}
+ #mixer{padding-block:4px}
+ #lesson{padding-block:6px 8px}
+ footer{min-height:40px;padding-block:0}
+}
+@media(max-width:360px){
+ .identity{gap:4px}h1{font-size:18px}
+ .logo{width:30px}.master button{width:30px}
+ #catalog{font-size:10px}
+ #exercise{gap:5px}
+}
+
+.installInfo{display:flex;align-items:center;gap:12px;background:#e5efdd;border-radius:12px;padding:12px;margin-top:16px}
+.installInfo img{border-radius:10px}
+.installInfo small{display:block;margin-top:2px;font-size:12px;color:#275739}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="gc" viewBox="0 0 100 104">
+<g stroke="currentColor" fill="none" stroke-width="6.1">
+<ellipse cx="50" cy="50" rx="46.8" ry="46.6"/>
+<rect x="3.2" y="36.1" width="93.6" height="64.5" rx="9.2"/>
+<path d="M39 4.8 96.3 60.5"/>
+</g><path d="M50 98Q87 95 96 58V91Q96 101 84 100Z" stroke="none" fill="currentColor"/>
+</symbol></defs></svg>
+<div id="paper"></div>
+<header class="spread wrap mast">
+<div class="identity row"><svg class="logo"><use href="#gc"/></svg><div><h1>GreenCorner <em>Beat</em></h1><p>Made by Cruz &amp; YaoDK</p></div></div>
+<nav aria-label="模式"><button id="train" class="active"><i data-i="school"></i>课程训练</button><button id="free"><i data-i="mix"></i>自由混音</button></nav>
+<div class="row master"><button id="mute" aria-label="静音开关"><i data-i="volume"></i></button><input id="volume" type="range" aria-label="监听音量" value="60" min="0" max="100"><button id="help" aria-label="操作指南"><i data-i="help"></i></button></div>
+</header>
+<main class="wrap">
+<section id="lesson">
+<div class="copy"><div class="row"><button id="catalog"></button><button id="notes" aria-label="课程讲解或指南"></button></div>
+<h2 id="title"></h2><div id="instruction"></div></div>
+<div id="exercise"><div id="goal"><div id="targets" class="targets"></div><div id="feedback"></div></div><button class="primary" id="action">准备中</button></div>
+<div id="coachLine"></div></section>
+<div id="station">
+<section id="A" class="deck"></section>
+<section id="mixer">
+ <div class="mixhead spread"><i class="screw"></i><b>MIXER</b><i class="screw"></i></div>
+ <div id="equalizer"></div>
+ <div id="levels">
+  <div id="bank"><div id="tabs"><button data-bank="0">EQ</button><button data-bank="1">FX</button><button data-bank="2">LOOP</button><button data-bank="3">BPM</button></div><div id="units"></div></div>
+  <div id="vu"><div class="meter"><div class="led"><i id="led0"></i></div><div class="db"><span>0</span><span>−3</span><span>−6</span><span>−12</span><span>−24</span><span>∞</span></div><div class="led"><i id="led1"></i></div></div><small>MASTER</small></div>
+ </div>
+ <div class="mixbottom"><button id="flat" title="重置均衡和效果器"><i data-i="reset"></i> EQ / FX</button></div>
+</section>
+<section id="B" class="deck"></section>
+</div>
+<footer class="spread">
+<button id="library"><i data-i="library"></i>曲库</button>
+<button id="rec"><i></i>录制</button><button id="take" hidden>回听</button>
+<button id="metro"><i data-i="tick"></i>节拍器</button>
+<div class="signature"><b>JAZZY HOUSE</b><span>115 — 120 BPM</span></div>
+<button id="again" aria-label="重置"></button><button id="stop" aria-label="全部停止"><i data-i="stop"></i><span>全部停止</span></button>
+</footer>
+</main>
+<dialog id="modal"><div class="modalHead spread"><h2 id="dialogTitle"></h2><button id="close" aria-label="关闭"><i data-i="x"></i></button></div><div id="content"></div></dialog>
+<div id="toast" role="status"></div><input type="file" id="local" hidden accept="audio/*,.mp3,.m4a,.wav,.aiff">
+<script>
+(()=> {
+ // Dry 32-bar arrangements, tuned together at the reference speed of 116 BPM.
+function press(id,bpm){
+ const sr=32000,beat=60/bpm,N=Math.round(sr*128*beat), tau=2*Math.PI, sin=Math.sin,ex=Math.exp;
+ let seed=1746+id*99;
+ const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),nz=()=>2*rand()-1,
+ buf=n=>new Float32Array(n), L=buf(N),R=buf(N),D=buf(N),B=buf(N),duck=buf(N),bank={};
+ const freq=m=>440*2**((m-69)/12)*bpm/116;
+ function sample(kind,m=1){
+   const key=kind+'.'+m;if(bank[key])return bank[key];
+   let dur=({kick:.55,snap:.44,rim:.16,hat:.118,open:.39,shaker:.16,conga:.35,swell:1.6,bass:2.6,keys:3.8,bell:2.4,air:1.5,gtr:1.3,organ:2.2,pad:4.5})[kind],
+    a=buf(sr*dur),p=tau*freq(m),last=0,lp=0,l2=0,phase=0;
+   for(let i=0;i<a.length;i++){
+    const t=i/sr,x=t*p,n=nz(),hp=(n-last)*.65;last=n;lp+=.27*(n-lp);l2+=.08*(lp-l2);
+    let v=0;
+    switch(kind){
+      case 'kick': phase+=tau/sr*(47+120*ex(-t*36)+730*ex(-t*550));
+       v=Math.tanh(1.6*sin(phase))*ex(-t*9.3)+hp*ex(-t*590)*.6;break;
+      case 'snap': {
+       const s=t<.032?t%.0107:t-.032;
+       v=(lp-l2)*2.9*(ex(-s*(t<.032?235:45))+.45*ex(-t*13))+sin(tau*184*t+2*(1-ex(-t*380)))*.65*ex(-t*22)+hp*.28*ex(-t*20);break;}
+      case 'rim':v=(sin(t*3091)+.46*sin(2.51*t*3091)+n*.3)*ex(-t*44);break;
+      case 'conga':v=sin(x+2.2*sin(x*.57)*ex(-23*t)+3*(1-ex(-t*100)))*ex(-t*16);break;
+      case 'hat':case 'open':case 'shaker':
+       v=(hp*.76+(n-lp)*.24+.15*sin(37110*t)*Math.sign(sin(43217*t)))*ex(-t*(kind=='hat'?74:kind=='open'?13:32))*(kind=='shaker'?Math.min(1,68*t):1);break;
+      case 'swell':v=(lp-l2)*Math.pow(t/dur,2);break;
+      case 'bass':
+       v=Math.tanh(1.15*sin(x+.31*(1-ex(-t*50)))+.32*sin(2*x+.6)*ex(-t*4)+.14*sin(3*x)*ex(-t*7))*ex(-t*1.18);break;
+      case 'keys':{
+       let w=x+.014*sin(30*t);
+       v=(.76*sin(w+.52*sin(2*w)*ex(-t*6))+.24*sin(w*1.002)+.17*sin(2.003*w)*ex(-t*3)+.115*sin(w*7.01)*ex(-t*15))*ex(-1.37*t)*(1+.09*sin(25*t));break;}
+      case 'bell':v=sin(x+1.4*sin(x*2.003)*ex(-t*10)+.5*sin(1.001*x))*ex(-t*2.25);break;
+      case 'air':{
+       const y=x+.068*sin(33*t)-2.2*(1-ex(-t*34));
+       v=(.7*sin(y)+.36*sin(2*y)+.21*sin(3*y)+.24*sin(4.007*y)+.075*lp)*Math.min(1,24*t)*ex(-2.6*t);break;}
+      case 'gtr':v=(.69*sin(x+.76*sin(2*x)*ex(-t*16))+.31*sin(x*1.003)+.25*sin(3*x)*ex(-t*13)+.18*lp*ex(-t*56))*ex(-t*5.4);break;
+      case "organ":v=(.54*sin(x)+.30*sin(2*x)+.16*sin(3*x)+.17*sin(x*.502)+.15*sin(4*x)*ex(-9*t))*(.9+.1*sin(t*36))*ex(-t*.8);break;
+      case 'pad': v=(.54*sin(x)+.3*sin(x*1.006)+.27*sin(x*.994)+.22*sin(2*x)+.13*sin(3*x))*Math.min(1,2.4*t)*ex(-t*.73);break;
+    }
+    a[i]=v*Math.min(1,(a.length-i)/420, i/(['bass','keys','pad','air'].includes(kind)?130:6));
+   }
+   return bank[key]=a;
+ }
+ function put(kind,pos,vol,m,gate=5,pan=0){
+  let a=sample(kind,m),n=Math.min(a.length,Math.round(sr*gate*beat)),start=Math.round(pos*beat*sr+N)%N,rel=Math.min(1/(sr*(kind=='bass'?.032:.072)),4/n);
+  const dl=vol*(1-pan),dr=vol*(1+pan);
+  for(let i=0,j=start;i<n;i++,j++){
+   if(j===N)j=0;
+   let v=a[i]*Math.min(1,(n-i)*rel);
+   if(kind=='bass') B[j]+=v*vol;
+   else if(!m){D[j]+=v*vol;if(kind=='kick')duck[j]=Math.max(duck[j],1-i/a.length)}
+   else {L[j]+=v*dl;R[j]+=v*dr;}
+  }
+ }
+ // Dm9 – G13 – Cmaj9 – A7(b9), plus substitutions, guide tones and passing bass.
+ const voicing=[
+  [26,53,57,60,64,69],[31,53,59,64,69,74],[24,52,55,59,62,67],[33,55,58,61,64,69],
+  [28,55,59,62,66,71],[33,55,60,64,71,76],[29,57,60,64,67,72],[34,53,56,60,62,67],
+  [31,53,57,60,64,69],[28,56,59,62,65,71],[26,53,57,60,64,67],[31,55,59,62,65,69]];
+ const progression=[
+ [0,1,2,3,0,1,2,3],[0,1,2,3,10,11,2,3],[6,4,5,5,0,1,2,2],
+ [5,5,0,1,4,3,0,9],[0,0,8,8,6,7,4,3],[6,1,4,5,0,1,2,3]][id];
+ const stabs=[
+ [[.03,1.19],[1.78,.32],[2.52,.73],[3.78,.18]],
+ [[.52,.28],[1.31,.34],[2.53,.26],[3.31,.39]],
+ [[.04,1.74],[2.29,.66],[3.51,.38]],
+ [[.05,.61],[1.52,1.2],[3.27,.51]],
+ [[.53,.74],[1.81,.34],[2.51,1.13]],
+ [[.01,.82],[1.29,.83],[2.81,.37],[3.51,.42]]][id];
+ const lines=[
+ [[.53,4],[.8,5],[1.3,3],[2.5,2],[3.31,3]],
+ [[.04,2],[.55,4],[1.56,5],[2.32,4],[3.04,3]],
+ [[.51,2],[1.04,3],[1.81,5],[2.54,4],[2.8,3]],
+ [[.02,5],[1.33,4],[1.58,3],[2.5,2]],
+ [[.8,1],[1.5,2],[2,4],[2.32,5],[3.57,4]],
+ [[.05,3],[.58,5],[1.04,4],[1.8,3],[2.56,2],[3.8,1]]][id];
+ const bassRhythm=[
+ [[0,0,.41],[.53,12,.37],[1.56,7,.35],[2.28,0,.86],[3.53,12,.32]],
+ [[.49,0,.76],[1.53,7,.34],[2,12,.25],[2.76,0,.54],[3.54,7,.39]],
+ [[0,0,.82],[1.31,7,.6],[2.51,12,.31],[3.01,7,.21],[3.51,0,.42]],
+ [[.04,0,1.03],[1.5,12,.38],[2.5,7,.71],[3.33,0,.35]],
+ [[.48,0,.38],[1.49,12,.41],[2.5,7,.38],[3.48,0,.47]],
+ [[0,0,.48],[.8,7,.67],[1.76,12,.25],[2.52,0,.53],[3.55,7,.28]]][id];
+ for(let bar=0;bar<32;bar++){
+  const b=bar*4,j=bar%8,section=bar>>3,full=section===1||section===2,br=bar===16||bar===17,
+  ch=voicing[progression[j]],root=ch[0],swing=.019+.004*(id%3);
+  for(let q=0;q<4;q++){
+   put('kick',b+q,(q===0?.93:.81)*(br?.64:1));
+   if(q%2===1){put('snap',b+q+.014+rand()*.011,.36);put('rim',b+q+.006,.108)}
+   put('hat',b+q+.005,.09+.054*rand());
+   put(j===7&&q===3?'hat':'open',b+q+.5+swing,.18+.065*rand());
+   if(full||j>=4)for(let e of [.25,.75])put('shaker',b+q+e+swing*1.7,.07+rand()*.05);
+  }
+  if(id%2||full){put('conga',b+.79,.112,root+36,.46,-.34);put('conga',b+2.79,.085,root+31,.42,.32)}
+  if(j%2)put('rim',b+3.29,.126);
+  if(j===7||j===3){put('snap',b+2.82,.105);put('hat',b+3.28,.18);put('snap',b+3.56,.18);put('hat',b+3.79,.18)}
+  if(j===7)put('swell',b+4-1.55/beat,.07);
+  if(bar>=4&&bar<28&&!br){
+   for(let [at,t,len] of bassRhythm){
+    if(j%2&&at>=3.3)continue;
+    put('bass',b+at,.488,root+t,len);
+   }
+   if(j%2)put('bass',b+3.52,.37,voicing[progression[(j+1)%8]][0]-1,.39);
+  }
+  if(bar<30){
+   let tone=['keys','gtr','keys','keys','organ','keys'][id];
+   for(const [q,len] of stabs.slice(0,(bar<4||bar>=26)?1:br?2:4)){
+    for(let k=1;k<=4;k++)
+     put(tone,b+q+(k-1)*.012,.144-(k-1)*.012,ch[k],len,k%2?-.26:.22)
+   }
+   if(br||bar<4||full&&j>=4)for(let k=2;k<5;k++)put('pad',b,.045,ch[k],3.94,k%2?.5:-.5);
+   if(full&&!br&&j!==7){
+    const lead=['bell','keys','bell','air','gtr','keys'][id];
+    let motif=j%2?[[.07,5],[.84,4],[1.54,2],[3.33,3]]:lines;
+    motif.slice(0,j===3?2:6).forEach(([q,k],i)=>put(lead,b+q,.14+.018*(i%2),ch[k]+(ch[k]>68?0:12),id===3?.85:.49+.1*(i%2),.13*sin(i*1.7)));
+   }
+   if(j===7)[1,2,3,4].forEach((k,i)=>put('bell',b+2.51+.26*i,.078,ch[k]+12,.41,(k-2)*.12));
+  }
+ }
+ for(let i=0;i<N;i++){
+  const mid=D[i]+B[i]*(1-.79*duck[i]**3),p=1-.39*duck[i]**3;
+  L[i]=.86*Math.tanh(1.2*(L[i]*p+mid));R[i]=.86*Math.tanh(1.2*(R[i]*p+mid))
+ }
+ return [L,R]
+}
+
+"use strict";
+const $=id=>document.getElementById(id), all=q=>Array.from(document.querySelectorAll(q)), clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),wrap=(x,n)=>(x%n+n)%n,delta=(x,n)=>wrap(x+n/2,n)-n/2, pad=n=>String(n).padStart(2,'0'),PI=Math.PI, TAU=2*PI;
+const paths={
+play:'<path fill="currentColor" d="M6 4v16l13-8z"/>',pause:'<path stroke-width="5" d="M7.5 5v14M16.5 5v14"/>',volume:'M11 4 6 9H3v6h3l5 5z M15 8q4 4 0 8 M18 5q7 7 0 14',muted:'M11 4 6 9H3v6h3l5 5z M16 9l6 6m0-6-6 6',school:'M2 9 12 4l10 5-10 5z M6 11v6q6 5 12 0v-6M22 10v7',mix:'M5 3v10m0 4v4M12 3v4m0 4v10M19 3v8m0 4v6M2 15h6M9 9h6M16 13h6',help:'<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 116 0c0 2.5-3 2.5-3 5m0 3h.01"/>',library:'M3 4v16M8 4v16m5-16v16m3-15 5 14',book:'M12 6q-4-3-10-1v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',headphone:'M3 17v-5a9 9 0 0118 0v5 M3 13h4v7H5q-2 0-2-3m18-4h-4v7h2q2 0 2-3',reset:'M3 5v5h5 M3.5 10a8.6 8.6 0 118 11q-5-.5-7-5',stop:'<rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/>',down:'M6 9l6 6 6-6',x:'M5 5l14 14M19 5 5 19',loop:'M17 3l4 4-4 4 M21 7H7a4 4 0 00-4 4 M7 21l-4-4 4-4M3 17h14a4 4 0 004-4',list:'M8 6h13M8 12h13M8 18h13M3 6h.1M3 12h.1M3 18h.1',check:'M4 12l5 5L20 6',disc:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M6 12q0-5 6-6"/>',key:'M3 5h18v14H3zM7 9h1M12 9h1M17 9h1M7 14h10'};
+paths.tick="M3 20h17L15 4H9zM11 16l9-12M8 15h8";paths.reverb="M3 9v6m5-10v14m5-16v18m5-14v10m4-7v4";paths.echo="M4 9v6m5-11v16m5-13v10m5-7v4";
+function icon(name){const p=paths[name];return '<svg viewBox="0 0 24 24" aria-hidden="true" class="'+name+'">'+(p[0]=='<'?p:'<path d="'+p+'"/>')+'</svg>'}
+all('[data-i]').forEach(el=>el.outerHTML=icon(el.dataset.i));
+let toastTimer;
+function say(s,ms=2500){$('toast').textContent=s;$('toast').className='show';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').className='',ms)}
+function show(title,html){$('dialogTitle').textContent=title;$('content').innerHTML=html;if(!$('modal').open)$('modal').showModal();$('modal').scrollTop=0}
+const closeModal=()=>$('modal').close();$('close').onclick=closeModal;
+$('modal').onclick=e=>{if(e.target===$('modal')&&e.target.getBoundingClientRect().left>e.clientX||e.target===$('modal')&&e.target.getBoundingClientRect().right<e.clientX)closeModal()};
+function rng(seed){return ()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)}
+const tracks=[['Green Room',116,'Electric Piano'],['Late Checkout',120,'Muted Guitar'],['Daybreak',115,'Vibraphone'],['In Bloom',117,'Flute'],['Soft Landing',118,'Jazz Organ'],['After Five',119,'Rhodes Trio']].map(([title,bpm,style],id)=>({title,bpm,id,style:'Jazzy House',key:style}));
+const colors=['#128127','#095c3a'],names=['A','B'],labels=['HIGH','MID','LOW','FILTER'];
+const small=window.matchMedia('(max-width: 870px)');
+let panel=0;
+function paint(canvas,id){
+ const g=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
+ const [bg,fg]=[['#138e28','#f8fae6'],['#ffcc46','#113f24'],['#d5eb88','#0c4322'],['#123d27','#fcd455'],['#e97143','#fff6da'],['#8ec6a4','#152a18']][id%6];
+ g.setTransform(w/300,0,0,h/300,0,0);
+ g.fillStyle=bg;g.fillRect(0,0,300,300);g.fillStyle=fg;g.strokeStyle=fg;
+ g.lineWidth=2;
+ for(const rad of [140,135,105]){g.beginPath();g.arc(150,150,rad,0,TAU);g.stroke()}
+ g.save();g.translate(150,150);
+ const words='GREEN CORNER    •    JAZZY HOUSE    •    '+(tracks[id]?.bpm||'DJ')+'    •    ';
+ g.font='bold 17px Arial';g.textAlign='center';g.rotate(-1.45);
+ for(let c of words){g.fillText(c,0,-114);g.rotate(TAU/words.length)}
+ g.restore();
+ g.lineWidth=5.2;
+ g.beginPath();g.arc(150,97,35,0,TAU);g.stroke();
+ g.beginPath();g.roundRect(115,87,70,49,8);g.stroke();
+ g.beginPath();g.moveTo(142,63);g.lineTo(184,105);g.stroke();
+ g.textAlign='center';g.font='900 34px Georgia';g.fillText('GREEN',150,202);
+ g.font='900 18px Menlo,monospace';g.fillText('C O R N E R',150,224);
+ g.font='bold 16px Arial';g.fillText('GC',81,152);g.fillText(pad(id+1),218,152);
+ for(const [radius,c] of [[12,'#111910'],[8,'#efeedc'],[5,'#777d74']]){g.fillStyle=c;g.beginPath();g.arc(150,150,radius,0,TAU);g.fill()}
+}
+function vinyl(c){
+ let g=c.getContext('2d'),r=c.width/2,random=rng(127);
+ g.translate(r,r);
+ for(let i=r;i>0;i-=.85){let v=i>r-16?31:i%66<3?9:18+random()*24;
+  g.fillStyle='rgb('+v+','+(v+1)+','+(v+3)+')';g.beginPath();g.arc(0,0,i,0,TAU);g.fill()}
+ if(g.createConicGradient){let grad=g.createConicGradient(0,0,0);
+ [[0,.07],[.07,0],[.126,.17],[.147,.07],[.19,0],[.26,0],[.318,.18],[.354,.04],[.38,.1],[.42,0],[.57,0],[.61,.11],[.651,.03],[.718,0],[.79,.03],[.835,.22],[.855,.1],[.918,0],[1,.07]].forEach(([n,a])=>grad.addColorStop(n,'rgba(214,220,229,'+a+')'));g.fillStyle=grad;g.fillRect(-r,-r,2*r,2*r)}
+ for(let i=0;i<120;i++){g.rotate(TAU/120);g.fillStyle=i%5?'#93979a':'#e9ebed';g.fillRect(-1.5,r-12,i%5?2:4,i%5?5:9)}
+}
+function layoutDeck(n){
+ const k=names[n];
+ $(k).innerHTML=`<div class="deckHead">
+ <span class="letter">${k}</span><button class="song" id="song${n}" aria-label="为 ${k} 盘选曲"><span class="track"><b id="name${n}"></b>${icon('down')}</span><small id="artist${n}"></small></button>
+ <div class="tempo"><div id="bpm${n}"></div><small>BPM</small></div>
+ </div>
+ <div class="wavebox"><canvas class="wave" id="wave${n}" title="拖动波形定位"></canvas>
+ <div class="barline spread"><span id="time${n}">00:00</span><div class="dots" id="dots${n}"><i></i><i></i><i></i><i></i></div><b id="bars${n}">BAR 01.1</b></div></div>
+ <div class="hardware"><div class="side" id="side${n}">
+ <div class="loopbox strip" id="loops${n}"><small>LOOP</small>${[2,4,8].map(i=>'<button id="loop'+n+i+'" aria-label="'+k+' 循环 '+i+' 拍">'+i+'</button>').join('')}</div>
+ <div class="fxbox strip" id="effects${n}"><small>FX</small><button id="fx${n}">ECHO</button><button id="verb${n}">REVERB</button></div></div>
+ <div class="platter" id="disc${n}" title="转动唱片定位"><canvas class="disc" width="720" height="720"></canvas><div id="needle${n}" class="needle"><canvas class="label" id="label${n}" width="320" height="320"></canvas></div></div>
+ <div class="pitch strip" id="tempo${n}"><small>TEMPO</small><div class="pitchRail" id="pitch${n}" aria-label="${k} 盘调速" tabindex="0" role="slider" aria-valuemin="-20" aria-valuemax="20"><i></i></div><output id="rate${n}"></output><div class="bump"><button id="minus${n}" title="后移 25 毫秒">−</button><button id="plus${n}" title="前移 25 毫秒">+</button></div></div></div>
+ <div class="transport"><button class="play" id="play${n}" aria-label="${k} 盘播放或暂停">${icon('play')}</button><button id="cue${n}" title="点按回到标记，长按设置标记">CUE</button><button id="sync${n}">SYNC</button><button id="listen${n}" class="listen" aria-label="${k} 盘单独监听">${icon('headphone')}</button></div>`;
+ vinyl($(k).querySelector('.disc'));
+ $('equalizer').insertAdjacentHTML('beforeend',`<div id="eqs${n}" class="eqcol strip">${labels.map((label,i)=>`<div class="dialwrap" role="slider" tabindex="0" title="上下拖动调节，双击复位" id="eq${n}${i}" aria-label="${k} ${label}"><div class="knob"><div class="cap"></div></div><small>${label}</small></div>`).join('')}</div>`);
+ $('levels').insertAdjacentHTML(n?'beforeend':'afterbegin',`<div class="fader" id="fader${n}"><b>${k}</b><div class="rail" id="level${n}" role="slider" tabindex="0" aria-label="${k} 盘音量竖推" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100"><div class="ruler"></div><i class="handle"></i></div><output id="gain${n}"></output></div>`)
+}
+layoutDeck(0);layoutDeck(1);
+const banks=['eqs','effects','loops','tempo'];
+function switchPanel(n){
+ panel=n;
+ all('[data-bank]').forEach(el=>{el.classList.toggle('on',Number(el.dataset.bank)===n);el.setAttribute('aria-pressed',Number(el.dataset.bank)===n)});
+ banks.forEach((name,i)=>{for(let v=0;v<2;v++)$(name+v).hidden=small.matches&&n!==i})
+}
+function responsive(){
+ for(let n=0;n<2;n++){
+  banks.forEach((s,i)=>{
+   let parent=small.matches?$('units'):i===0?$('equalizer'):i===3?$('disc'+n).parentNode:$('side'+n);
+   parent.append($(s+n))
+  });
+  if(!small.matches)$('side'+n).prepend($('loops'+n))
+ }
+ switchPanel(panel)
+}
+all('[data-bank]').forEach(el=>el.onclick=()=>switchPanel(+el.dataset.bank));
+small.addEventListener('change',responsive);responsive();
+
+const decks=names.map((name,n)=>({n,name,track:tracks[n],bpm:tracks[n].bpm,pos:0,cue:0,stamp:0,playing:false,eq:[0,0,0,0],level:n?0:100,verb:false,fx:false,loop:0,start:0,token:0,turn:0}));
+let ctx,program,monitor,mainGain,compressor,meters=[],monitoring=-1,lastVol=60,ready=false,loading=true;
+const by=(d,name)=>$(name+d.n), other=d=>decks[1-d.n],clock=()=>ctx?ctx.currentTime:0;
+const total=d=>d.track.local?d.track.buffer.duration*d.track.bpm/60:128;
+function position(d,t=clock()){
+ let x=d.pos+(d.playing?(t-d.stamp)*d.bpm/60:0);
+ if(d.loop&&x>=d.start+d.loop)x=d.start+wrap(x-d.start,d.loop);
+ return wrap(x,d.track.local?total(d):128)
+}
+function param(p,x,time=.014){p.setTargetAtTime(x,clock(),time)}
+function gain(v=1){let a=ctx.createGain();a.gain.value=v;return a}
+function init(){
+ if(!ctx){
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
+  ctx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
+  program=gain(.66);monitor=gain(0);mainGain=gain(+$('volume').value/100);compressor=ctx.createDynamicsCompressor();
+  compressor.threshold.value=-6;compressor.knee.value=5;compressor.ratio.value=12;compressor.attack.value=.002;compressor.release.value=.2;
+  const split=ctx.createChannelSplitter(2);program.connect(compressor);compressor.connect(split);
+  for(let n=0;n<2;n++){let a=ctx.createAnalyser();a.fftSize=1024;split.connect(a,n);meters.push({a,v:new Float32Array(1024),peak:0})}
+  compressor.connect(monitor);monitor.gain.value=1;monitor.connect(mainGain);mainGain.connect(ctx.destination);
+  for(const d of decks){
+   let eq=['highshelf','peaking','lowshelf','lowpass','highpass'].map((type,i)=>{
+    let f=ctx.createBiquadFilter();f.type=type;f.frequency.value=[4200,1050,185,20000,15][i];f.Q.value=i===1?.62:-.5;return f});
+   d.filters=eq;for(let i=1;i<eq.length;i++)eq[i-1].connect(eq[i]);
+   d.out=gain(d.level/100);d.cueGain=gain(0);
+   d.send=gain(0);d.delay=ctx.createDelay(2);d.delay.delayTime.value=30/d.bpm;
+   const feedback=gain(.43),lp=ctx.createBiquadFilter();lp.frequency.value=3700;
+   eq[4].connect(d.out);eq[4].connect(d.cueGain);d.cueGain.connect(mainGain);
+   eq[4].connect(d.send);d.send.connect(d.delay);d.delay.connect(lp);lp.connect(feedback);feedback.connect(d.delay);d.echoReturn=gain(0);lp.connect(d.echoReturn);d.echoReturn.connect(d.out);d.echoReturn.connect(d.cueGain);
+   d.roomSend=gain(0);d.wet=gain(0);
+   eq[4].connect(d.roomSend);d.wet.connect(d.out);d.wet.connect(d.cueGain);
+   d.out.connect(program);d.eq.forEach((v,i)=>setEQ(d,i,v));setFX(d,d.fx);reverb(d,d.verb)
+  }
+
+ }
+ if(ctx.state!=='running')ctx.resume().catch(()=>say('请再按一次播放以启用声音'));
+}
+function getAudio(t){
+ if(!t.buffer){t.buffer=ctx.createBuffer(2,t.data[0].length,t.sr||32000);t.buffer.copyToChannel(t.data[0],0);t.buffer.copyToChannel(t.data[1],1);t.data=true}
+ return t.buffer
+}
+const queue=new Map();
+function peaks(t){
+ let a=t.data[0],k=128,outline=new Float32Array(Math.ceil(a.length/k));
+ for(let i=0;i<a.length;i+=k){let peak=0,rms=0;for(let j=i;j<i+k&&j<a.length;j+=3){peak=Math.max(peak,Math.abs(a[j]));rms+=a[j]*a[j]}outline[i/k]=Math.min(1,peak*.48+Math.sqrt(rms/43)*1.05)}
+ t.peaks=outline
+}
+function prepare(t){
+ if(t.data)return Promise.resolve(t);
+ if(queue.has(t))return queue.get(t);
+ let p=new Promise((resolve,reject)=>{
+   function finish(data){t.data=data;peaks(t);resolve(t)}
+   let url,worker;
+   function fallback(){if(worker)worker.terminate();if(url)URL.revokeObjectURL(url);setTimeout(()=>{try{finish(press(t.id,t.bpm))}catch(e){reject(e)}},1)}
+   try{
+     url=URL.createObjectURL(new Blob([press.toString(),'\nonmessage=e=>{let data=press(...e.data);postMessage(data,data.map(a=>a.buffer))}'],{type:'text/javascript'}));
+     worker=new Worker(url);worker.onerror=e=>{e.preventDefault();fallback()};worker.onmessage=e=>{URL.revokeObjectURL(url);worker.terminate();finish(e.data)};worker.postMessage([t.id,t.bpm])
+   }catch{fallback()}
+ });queue.set(t,p);return p
+}
+function stopSource(d){
+ if(!d.src)return;
+ const t=clock();d.envelope.gain.cancelScheduledValues(t);d.envelope.gain.setTargetAtTime(0,t,.004);d.src.stop(t+.03);d.src=null
+}
+function launch(d){
+ stopSource(d);
+ if(!d.playing)return;
+ const s=ctx.createBufferSource();s.buffer=getAudio(d.track);s.loop=true;
+ const spb=60/d.track.bpm;
+ if(d.loop){s.loopStart=d.start*spb;s.loopEnd=(d.start+d.loop)*spb}
+ s.playbackRate.value=d.bpm/d.track.bpm;
+ const env=gain(0);s.connect(env);env.connect(d.filters[0]);env.gain.setTargetAtTime(1,clock(),.002);
+ s.onended=()=>{s.disconnect();env.disconnect()};
+ d.envelope=env;d.src=s;d.stamp=clock();s.start(d.stamp,d.pos*spb)
+}
+function seek(d,x,go=d.playing,keep=false){
+ if(go&&!d.track.data){say('正在准备唱片…');return}
+ if(go)init();if(!keep&&d.loop&&(x<d.start||x>=d.start+d.loop))setLoop(d,0);
+ d.pos=wrap(x,d.track.local?total(d):128);d.stamp=clock();d.playing=go;launch(d);
+ by(d,'play').innerHTML=icon(go?'pause':'play');by(d,'play').setAttribute('aria-pressed',go);d.dirty=true
+}
+function play(d,on=!d.playing){seek(d,position(d),on,true)}
+function cue(d,set=false){
+ if(set){d.cue=position(d);d.dirty=true;say(d.name+' 盘已标记 CUE · '+fmt(d.cue*60/d.track.bpm))}
+ else {setLoop(d,0);seek(d,d.cue,false)}
+}
+function setBpm(d,v){
+ let base=d.track.bpm;d.pos=position(d);d.stamp=clock();d.bpm=clamp(Math.round(v*10)/10,Math.min(base*.8,v===other(d).bpm?v:Infinity),Math.max(base*1.2,v===other(d).bpm?v:0));
+ if(d.src)d.src.playbackRate.setValueAtTime(d.bpm/base,clock());
+ if(d.delay)param(d.delay.delayTime,30/d.bpm);
+ const pc=(d.bpm/base-1)*100;
+ by(d,'bpm').textContent=d.bpm.toFixed(1);by(d,'rate').textContent=(pc>0?'+':'')+pc.toFixed(1)+'%';
+ by(d,'pitch').dataset.tempo=d.bpm.toFixed(1);by(d,'pitch').firstElementChild.style.top=clamp(50-pc*2.27,4,96)+'%';by(d,'pitch').setAttribute('aria-valuenow',pc.toFixed(2))
+}
+function sync(d){
+ if(lessonLock('sync'))return;
+ let m=other(d);if(!m.track.data||!d.track.data)return;
+ if(m.bpm/d.track.bpm<.65||m.bpm/d.track.bpm>1.48){say('速度相差过大，换一首更接近的歌');return}
+ setBpm(d,m.bpm);setLoop(d,0);
+ let x=position(d),q=delta(position(m)-(m.track.offset||0)-x+(d.track.offset||0),4);
+ if(x+q<0)q+=4;seek(d,x+q,d.playing||m.playing);
+ say(d.name+' 盘已对齐速度和小节 · '+d.bpm.toFixed(1)+' BPM');eventDJ('sync',d);
+}
+function setLoop(d,size){
+ const p=position(d),off=d.track.offset||0;
+ d.loop=size;
+ if(size){d.start=Math.max(0,Math.floor((p-off)/size)*size+off);if(d.start+size>total(d)+.001)d.start=Math.max(0,total(d)-size)}
+ if(d.playing){d.pos=p;d.stamp=clock();launch(d)}
+ for(let v of [2,4,8])$('loop'+d.n+v).classList.toggle('lit',v===size);d.dirty=true
+}
+function setFX(d,on){d.fx=on;by(d,'fx').setAttribute('aria-pressed',on);by(d,'fx').classList.toggle('lit',on);if(d.send){param(d.send.gain,on?.48:0);param(d.echoReturn.gain,on?1:0)}}
+let impulse;
+function roomImpulse(){
+ if(impulse)return impulse;
+ const rate=ctx.sampleRate,N=Math.round(rate*1.9),rand=rng(90823);
+ impulse=ctx.createBuffer(2,N,rate);
+ for(let c=0;c<2;c++){
+  const a=impulse.getChannelData(c);let dark=0;
+  for(let i=0;i<N;i++){
+   let t=i/rate-.016;
+   if(t<0)continue;
+   dark+=(2*rand()-1-dark)*(.61-.22*t);
+   a[i]=dark*Math.min(1,t*90)*Math.exp(-3.6*t);
+  }
+ }
+ return impulse
+}
+function reverb(d,on){
+ d.verb=on;
+ let btn=by(d,'verb');btn.classList.toggle('lit',on);btn.setAttribute('aria-pressed',on);
+ if(!d.roomSend)return;
+ if(on&&!d.room){
+   d.room=ctx.createConvolver();d.room.buffer=roomImpulse();
+   d.roomSend.connect(d.room);d.room.connect(d.wet)
+ }
+ param(d.roomSend.gain,on?1:0);param(d.wet.gain,on?.54:0,.025);
+}
+function setEQ(d,i,v){
+ v=Math.round(clamp(v,-100,100));d.eq[i]=v;
+ const a=$('eq'+d.n+i),el=a.firstElementChild,ang=v*1.38,db=v>0?v*.09:v*(i===1?.24:.36);
+ el.style.setProperty('--from',Math.min(137,140+ang)+'deg');el.style.setProperty('--to',Math.max(143,140+ang)+'deg');
+ el.firstElementChild.style.transform='rotate('+ang+'deg)';
+ a.dataset.value=i===3?(v<0?'LP ':v>0?'HP ':'OFF')+(v?Math.abs(v):''):(db>0?'+':'')+db.toFixed(1)+' dB';
+ a.setAttribute('aria-valuetext',a.dataset.value);a.setAttribute('aria-valuenow',v);a.setAttribute('aria-valuemin',-100);a.setAttribute('aria-valuemax',100);
+ if(a.matches(':hover')||a.classList.contains('drag'))a.lastElementChild.textContent=a.dataset.value;
+ if(d.filters){if(i!==3)param(d.filters[i].gain,db);else{param(d.filters[3].frequency,20000*2**(Math.min(0,v)*.073));param(d.filters[4].frequency,15*2**(Math.max(0,v)*.082))}}
+}
+function flat(){decks.forEach(d=>{d.eq.forEach((v,i)=>setEQ(d,i,0));setFX(d,false);reverb(d,false)})}
+function level(d,v){
+ d.level=clamp(Math.round(v),0,100);
+ const rail=by(d,'level');
+ rail.style.setProperty('--pos',(100-d.level)+'%');rail.style.setProperty('--trim',((100-d.level)*.28)+'px');
+ rail.setAttribute('aria-valuenow',d.level);
+ by(d,'gain').textContent=d.level+'%';
+ if(d.out)param(d.out.gain,d.level/100,.009)
+}
+function levels(a,b){level(decks[0],a);level(decks[1],b)}
+function listen(n){
+ monitoring=n;
+ if(ctx)param(monitor.gain,n===-1?1:0);
+ decks.forEach(d=>{by(d,'listen').classList.toggle('lit',n===d.n);if(d.cueGain)param(d.cueGain.gain,n===d.n?.75:0)})
+}
+function volume(v){
+ if(v)lastVol=v;$('volume').value=v;$('volume').style.setProperty('--pct',v+'%');if(mainGain)param(mainGain.gain,v/100);$('mute').innerHTML=icon(v?'volume':'muted')
+}
+$('mute').onclick=()=>volume(+$('volume').value?0:lastVol);$('volume').oninput=e=>volume(+e.target.value);volume(60);
+$('flat').onclick=flat;
+function drag(el,begin,move,end=()=>{}){
+ el.addEventListener('pointerdown',e=>{
+  if(e.button!==0)return;
+  e.preventDefault();if(el.tabIndex===0)el.focus({preventScroll:true});el.setPointerCapture(e.pointerId);let a=begin(e);
+  el.onpointermove=ev=>move(ev,a);el.classList.add('drag');
+  el.onlostpointercapture=()=>{el.onpointermove=null;el.classList.remove('drag');end(a)}
+ })
+}
+function mount(d,t){
+ d.token++;play(d,false);level(d,d.level);setLoop(d,0);d.track=t;
+ d.cue=t.offset||0;d.pos=d.cue;d.turn=0;d.dirty=true;
+ by(d,'name').textContent=t.title;by(d,'artist').textContent=t.style+'  ·  '+t.key;
+ paint(by(d,'label'),t.id);setBpm(d,t.bpm);d.eq.forEach((_,i)=>setEQ(d,i,0));setFX(d,false);reverb(d,false);
+}
+decks.forEach(d=>{
+ let n=d.n;
+ by(d,'song').onclick=()=>library(n);
+ by(d,'play').onclick=()=>{if(!interceptPlay(d)){play(d);eventDJ('play',d)}};
+ let held=null,marked=false;
+ const marker=by(d,'cue');
+ marker.onpointerdown=()=>{marked=false;held=setTimeout(()=>{cue(d,true);marked=true;eventDJ('setcue',d)},540)};
+ marker.onpointerup=marker.onpointerleave=marker.onpointercancel=()=>clearTimeout(held);
+ marker.oncontextmenu=e=>e.preventDefault();
+ marker.onclick=e=>{if(marked){marked=false;return}cue(d,e.shiftKey);eventDJ(e.shiftKey?'setcue':'cue',d)};
+ by(d,'verb').onclick=()=>{reverb(d,!d.verb);eventDJ('reverb',d)};
+ const f=by(d,'level');
+ const adjust=v=>{level(d,v);eventDJ('level',d)};
+ drag(f,e=>{
+  const rect=f.getBoundingClientRect(),h=rect.height-28;
+  if(!e.target.classList.contains('handle'))adjust((rect.bottom-14-e.clientY)*100/h);
+  return [e.clientY,d.level,h]
+ },(e,[y,v,h])=>adjust(v+(y-e.clientY)*100/h));
+ f.onkeydown=e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();adjust(d.level+(e.key==='ArrowUp'?2:-2))}}
+
+ by(d,'sync').onclick=()=>sync(d);by(d,'listen').onclick=()=>{init();listen(monitoring===n?-1:n);say(monitoring<0?'返回主混音':'只听 '+d.name+' 盘 · 再按一次返回主混音');eventDJ('listen',d)};
+ for(let s of [2,4,8])$('loop'+n+s).onclick=()=>{setLoop(d,d.loop===s?0:s);eventDJ('loop',d)};
+ by(d,'fx').onclick=()=>{setFX(d,!d.fx);eventDJ('echo',d)};
+ for(let i=0;i<4;i++){
+   let a=$('eq'+n+i);
+   const update=v=>{setEQ(d,i,v);eventDJ('eq',d)};
+   a.onpointerenter=()=>a.lastElementChild.textContent=a.dataset.value;
+   a.onpointerleave=()=>{if(!a.classList.contains('drag'))a.lastElementChild.textContent=labels[i]};
+   let tappedAt=0;
+   drag(a,e=>{
+    let now=performance.now();
+    if(e.pointerType==='touch'&&tappedAt&&now-tappedAt<350){update(0);tappedAt=0}else tappedAt=now;
+    return [e.clientY,d.eq[i]]
+   },(e,[y,v])=>update(v+(y-e.clientY)*(e.shiftKey?.25:1.45)),()=>{a.lastElementChild.textContent=labels[i]});
+   a.ondblclick=()=>update(0);a.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();update(d.eq[i]+(['ArrowUp','ArrowRight'].includes(e.key)?5:-5))}}
+ }
+ const rail=by(d,'pitch');
+ const pitch=v=>{setBpm(d,v);eventDJ('pitch',d)};
+ drag(rail,e=>{let q=rail.getBoundingClientRect();if(!small.matches&&e.target===rail)pitch(d.track.bpm*(1+(.5-(e.clientY-q.top)/q.height)*.44));return [e.clientY,d.bpm,q.height]},
+ (e,[y,v,h])=>pitch(v+(y-e.clientY)*(small.matches?.055:(e.shiftKey?.05:.44)*d.track.bpm/h)));
+ rail.ondblclick=()=>pitch(d.track.bpm);
+ rail.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();pitch(d.bpm+(['ArrowUp','ArrowRight'].includes(e.key)?.1:-.1))}};
+ for(let b of ['minus','plus'])by(d,b).onclick=()=>{seek(d,position(d)+(b==='minus'?-1:1)*d.bpm/60*.025);eventDJ('bump',d)};
+ let wave=by(d,'wave'),disc=by(d,'disc');
+ drag(wave,e=>[e.clientX,position(d),d.playing],(e,a)=>{
+   let x=a[1]+(a[0]-e.clientX)/wave.clientWidth*(e.shiftKey?total(d):8);
+   seek(d,x,false);eventDJ('jog',d)
+ },a=>{if(a[2]&&!d.playing)play(d,true)});
+ function angle(e){let r=disc.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)}
+ drag(disc,e=>[angle(e),d.playing],(e,a)=>{
+   let rad=angle(e);seek(d,position(d)+delta(rad-a[0],TAU)*4/TAU,false);a[0]=rad;eventDJ('jog',d)
+ },a=>{if(a[1]&&!d.playing)play(d,true)});
+ mount(d,d.track)
+});
+function fmt(s){return pad(Math.floor(s/60))+':'+pad(Math.floor(s%60))}
+function draw(d,p){
+ const t=d.track,cv=by(d,'wave'),r=Math.min(window.devicePixelRatio||1,2),w=Math.round(cv.clientWidth*r),h=Math.round(cv.clientHeight*r);
+ if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;d.dirty=true}
+ if(!d.dirty&&!d.playing)return;d.dirty=false;
+ const g=cv.getContext('2d'),accent=colors[d.n],scale=w/8,off=t.offset||0,beat=p-off;
+ g.clearRect(0,0,w,h);
+ if(d.loop){g.fillStyle=accent+'18';g.fillRect(w/2+(d.start-p)*scale,0,d.loop*scale,h)}
+ for(let i=Math.floor(beat)-4;i<=beat+4;i++){
+   let x=Math.round(w/2+(i-beat)*scale);g.fillStyle=i%4?'#13372125':accent+'61';g.fillRect(x,0,r*.75,h);g.fillStyle=i%4?'#233d3266':accent;g.fillRect(x-1,0,r*1.5,i%4?4*r:7*r)
+ }
+ if(t.peaks){
+  let step=Math.max(2,Math.round(r*2.55)),a=t.peaks,len=total(d);
+  for(let x=0;x<w;x+=step){
+    let b=p+(x-w/2)/scale,idx=wrap(b,len)/len*a.length|0,val=a[idx];
+    for(let k=1;k<Math.ceil(a.length/len*step/scale);k++)val=Math.max(val,a[(idx+k)%a.length]);
+    let ht=Math.max(2,h*.93*val);g.fillStyle=x<w/2?accent+'90':accent;g.fillRect(x,Math.round((h-ht)/2),step*.72,ht)
+  }
+ }
+ let marker=w/2+delta(d.cue-p,total(d))*scale;
+ if(marker>0&&marker<w){g.fillStyle='#ef793b';g.fillRect(marker,0,r*1.4,h);g.fillRect(marker,0,6*r,4*r)}
+ g.fillStyle='#e65b27';g.fillRect(w/2-r*.75,0,r*1.5,h);
+ g.beginPath();g.moveTo(w/2-4*r,0);g.lineTo(w/2+4*r,0);g.lineTo(w/2,5*r);g.fill();
+ const bar=Math.floor(beat/4)+1,bn=Math.floor(wrap(beat,4));
+ by(d,'time').textContent=fmt(p*60/t.bpm)+(small.matches?'':' / '+fmt(total(d)*60/t.bpm));
+ by(d,'bars').textContent='BAR '+pad(Math.max(0,bar))+'.'+(bn+1);
+ Array.from(by(d,'dots').children).forEach((el,i)=>el.classList.toggle('on',i===bn));
+ by(d,'needle').style.transform='rotate('+p*90+'deg)'
+}
+let lastDraw=-Infinity;
+function frame(){
+ requestAnimationFrame(frame);
+ lastDraw=performance.now();
+ renderStudio()
+}
+function renderStudio(){
+ let now=clock();
+ decks.forEach(d=>{if(d.dirty||d.playing)draw(d,position(d,now))});
+ meters.forEach(({a,v},i)=>{a.getFloatTimeDomainData(v);let peak=0;for(let j=0;j<v.length;j+=3)peak=Math.max(peak,Math.abs(v[j]));let m=meters[i];m.peak=Math.max(m.peak*.91,peak);$('led'+i).style.clipPath='inset('+clamp(-55*Math.log10(m.peak+.000001),0,100)+'% 0 0)'});
+ updateLesson(now)
+}
+
+window.addEventListener('resize',()=>decks.forEach(d=>d.dirty=true));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ctx&&ctx.state!=='running')ctx.resume().catch(()=>{})});
+document.addEventListener('pointerdown',()=>{if(ctx&&ctx.state!=='running')ctx.resume().catch(()=>{})},{passive:true});
+
+// Some Safari windows and embedded viewers throttle animation frames even with working audio.
+setInterval(()=>{
+ if(performance.now()-lastDraw>140&&(run||decks.some(d=>d.playing||d.dirty)))renderStudio()
+},50);
+
+const curriculum=[
+ ['找到节拍','跟着底鼓点「打拍」，踩准 8 拍就过关。','节拍是音乐里稳定的脉搏。116 BPM 表示每分钟 116 拍，大约每 0.52 秒一拍。Jazzy House 里，低沉的「咚」通常每拍一次。','听完一小节，跟着底鼓连续点打拍键，也可以按空格。电钢和踩镲会穿插在两拍之间。','先跟着四个圆点练，再关掉节拍器。只要下一拍来时还能跟上，就找到了律动。'],
+ ['数出小节','每 4 拍组成一小节。只在 <strong>第 1 拍</strong> 点「打拍」，命中 4 次。','这组练习曲都是 4/4 拍。连续数四下算一小节，第一拍叫强拍。波形里较亮的竖线是小节边界，橙线是播放位置。','看 BAR 03.1，表示第 3 小节第 1 拍。跟着「一、二、三、四」数两轮，只在「一」上按键。','有些鼓会故意提前或拖后，叫切分或摇摆。先守住心里的拍子，别跟着每个鼓声移动。'],
+ ['用 CUE 找回起点','点 <strong>A 盘 CUE</strong> 回到标记，再按 A 盘播放，听同一段开头。','Cue 是预先存下的起播位置。把下一首准备在干净的第一拍，可以反复练习从同一个位置进歌。','本课的橙色标记在第 5 小节。按 CUE 回到标记并暂停，再播放，留意贝斯第一次出现的位置。','自由模式下拖动波形或转动唱片找到新位置。长按 CUE 存标记，普通点击回到标记。'],
+ ['手动匹配速度','向下拖 B 的速度读数或 TEMPO 杆，把 120 降到 116 BPM。','两首歌速度不同，即使一起起步也会越走越远。唱盘变速还会改变音高。','在 BPM 页上下滑动 B 的速度数字，或拖动 B 盘 TEMPO。调到 116 BPM 左右，误差不超过 0.2，保持两秒。','＋ 和 − 只短暂调整位置。听到鼓声又慢慢分开时，先检查两盘速度。'],
+ ['踩在第一拍进歌','B 盘已经同速。数到下一小节的 <strong>第 1 拍</strong>，点 B 盘播放。','对拍有两件事。速度一致，鼓声还要在同一瞬间落下。两盘一起数「一」能让小节也对齐。','看 A 盘的四格指示灯。先数一轮，下一轮第一拍点 B 盘播放。也可以按 W。','两脚鼓声前后紧挨像「哒哒」，通常是对拍有偏差。误差小于 140 毫秒就算通过。'],
+ ['修正重叠的鼓点','两盘同速，B 盘稍微落后。连点 B 盘 <strong>＋</strong>，让偏差小于 30 ms。','两首歌的鼓像回声一样分开，但距离一直不变，说明速度相同，只需要微调位置。','速度杆下方的 ＋ 让B盘往前走 25 毫秒，− 往后退。听鼓声从两下收成一下，再保持两秒。','如果刚调好又分开，需要先修正速度。真实唱机可用轻推或轻压盘面做同样的修正。'],
+ ['预听下一首','主混音只有 A。点 <strong>B 盘耳机</strong>，听满 4 拍，再点一次返回。','耳机预听让你在切歌前检查下一首。B 推子在底部时，B 盘仍在转，观众只听到 A。','点亮耳机后，本机扬声器切到单盘信号。录音始终保留主混音。先分辨 B 盘的高音，再关掉预听。','这里用单路切换模拟预听。现场要把监听和主输出分到声卡的不同通道，先检查路由。'],
+ ['双推子交接','先用 4 拍推高 B，再用 4 拍拉低 A。让声音平稳交接。','A、B 有独立的通道音量推子。向上推就变响，向下拉到底即静音，唱片照常转动。','先让 A 保持在顶部。数四拍把 B 从 0% 推到 100%，再数四拍把 A 从 100% 拉到 0%。也可以用两根手指同时交接。','两首都在高位时注意总电平。避免两个推子同时接近底部，否则声音会中断。'],
+ ['交换低频','将 B 盘 LOW 旋钮向下拖到底，先给 A 的贝斯留位置。','均衡器 EQ 可以把声音分频处理。LOW 控制底鼓和贝斯，MID 影响电钢，HIGH 控制镲片的亮度。','先削掉 B 的低频，推高 B。把 A 的 LOW 降到底，再双击 B 的 LOW 回正，最后拉低 A。','两条贝斯一起会抢空间。在小节第一拍交换低频，交接会更清楚。'],
+ ['循环一小节','点亮 <strong>A 盘 LOOP 4</strong>，听它重复两个循环，再点一次退出。','Loop 让一段音乐重复播放。数字按拍计算，4 拍是一小节，8 拍是两小节。','本台会把循环吸附到节拍网格。观察 A 盘的 BAR 倒回原位，听旋律的句尾怎样接回句首。','发现下一首还没准备好，可以循环鼓组较简单的一段争取时间。离开循环时数好下一段的第一拍。'],
+ ['用回声收尾','向上拖 A 盘 FILTER 至 HP 60 以上，先抽掉低频。','高通 HP 会削弱低频，低通 LP 会削弱高频。ECHO 会让原声在半拍后出现逐渐变轻的重复。','把 A 的低音滤掉，在 FX 打开 A 的 ECHO，再暂停 A。保留两拍，最后下拉 A 音量。','如果拉低音量太早，回声也会被切掉。平常换歌时两种效果都默认关闭。'],
+ ['听懂乐句边界','A 从第 7 小节开始。等它进入 <strong>第 9 小节</strong>，点 B 盘播放。','舞曲常以 8、16 或 32 小节组成乐句，但要用耳朵确认。这些曲子每 8 小节都有一次明显的编排变化。','数「七、二、三、四，八、二、三、四」，下一拍启动 B。听第 8 小节末的鼓花和渐强声。','让一首主旋律开始时另一首仍是鼓组前奏，可以减少旋律冲突。错过窗口会自动给你下一次机会。'],
+ ['闭眼听鼓','波形已隐藏。听 B 盘是早了还是晚了，用 <strong>B 盘 − / ＋</strong> 让两下鼓合成一下。','速度已经相同，这次只凭耳朵判断。鼓声之间的距离变小，说明你推对了方向。','先试两下 ＋。如果回声更明显就反向试 −。误差小于 30 毫秒保持两秒过关。','声音接近后，听拍手声的边缘。蓝牙设备可能增加按键到听见声音的延迟，练习建议用扬声器或有线耳机。'],
+ ['混响空间','在 FX 打开 A 盘 REVERB，听 4 拍，再暂停 A 听尾音。','混响把许多细密反射叠加起来，让电钢像在房间里演奏。回声有清晰重复，混响呈连续衰减。','听满四拍再暂停 A。让声音自然消散约两秒，关闭 REVERB，再播放同一段对比。','混响可以修饰短促的和弦。底鼓、贝斯容易变浑浊，用之前也可以先削一点 LOW。'],
+ ['毕业演出','用 B 盘 SYNC 对齐两盘，或手动调速并踩第一拍播放。','把前面学到的对拍、低频交换和双推子操作串起来。','两盘速度相差不超过 0.3 BPM，小节偏差在 90 毫秒内。先切 B 的低音，推高 B，再切 A 的低音并恢复 B，最后下拉 A。音量交接至少用 4 拍。','到自由混音模式录一次，闭眼检查鼓点是否散开，贝斯是否突然变重，主旋律是否互相抢位。']
+];
+const groups=['节拍入门','双盘对拍','过渡与均衡','进阶技巧','实战挑战'];
+const A=decks[0],B=decks[1];let lesson=0,free=false,run=false,done=false,st={},scores=[],metro=true,clickNext=0,clickIndex=0,preparing=false;
+try{scores=JSON.parse(localStorage.getItem('greencorner.v2.scores')||'[]');lesson=clamp(Number(localStorage.getItem('greencorner.v2.lesson'))||0,0,curriculum.length-1)}catch{}
+function save(){try{localStorage.setItem('greencorner.v2.scores',JSON.stringify(scores));localStorage.setItem('greencorner.v2.lesson',lesson)}catch{}}
+function stars(count){return '★'.repeat(count)+'☆'.repeat(3-count)}
+function highlight(...arr){
+ for(let id of arr){
+  const i=/^eq/.test(id)?0:/^(fx|verb)/.test(id)?1:/^loop/.test(id)?2:/^(pitch|plus|minus)/.test(id)?3:-1;
+  if(i!==-1){switchPanel(i);break}
+ }
+ all('.hint').forEach(x=>x.classList.remove('hint'));arr.forEach(id=>{if($(id))$(id).classList.add('hint')})}
+function instruction(t,...items){$('instruction').innerHTML=t;highlight(...items)}
+function feedback(s){if($('feedback').textContent!==s)$('feedback').textContent=s}
+function progress(v){$('coachLine').style.transform='scaleX('+clamp(v,0,1)+')'}
+function readout(s){let node=$('targets');if(node.textContent!==s){node.textContent=s;node.className='targets readout'}}
+function dots(){let x=$('targets');x.className='targets';x.innerHTML=[1,2,3,4].map(i=>'<div class="target">'+i+'</div>').join('')}
+function action(html){$('action').innerHTML=html}
+function stage(n,msg,hints,part){st.phase=n;instruction(msg,...hints);progress(part);feedback('步骤 '+n+' / '+st.steps)}
+function noMotion(){return !A.playing&&!B.playing}
+function halt(){decks.forEach(d=>play(d,false));listen(-1)}
+function stopAll(){halt();run=false;highlight();if(recording)endRecording();if(!free&&!done){action(icon('play')+'重新开始');feedback('练习已停止')}else if(free)feedback('已暂停');say('两盘已暂停')}
+function setup(index=lesson){
+ if(recording)endRecording();
+ free=false;run=done=false;lesson=index;st={};halt();highlight();save();
+ $('train').classList.add('active');$('free').classList.remove('active');
+ $('catalog').innerHTML=icon('list')+' LESSON '+pad(index+1)+' / '+curriculum.length+icon('down');
+ $('title').textContent=curriculum[index][0];instruction(curriculum[index][1]);$('notes').innerHTML=icon('book')+'课前讲解';
+ $('again').innerHTML=icon('reset')+'重新练习';
+ switchPanel([3,5,12].includes(index)?3:index===9?2:index===13?1:0);
+ $('metro').hidden=false;toggleClick(index<2);
+ mount(A,tracks[0]);mount(B,tracks[1]);levels(100,0);
+ if(index>=4&&index<14)setBpm(B,A.bpm);
+ if(index===2){A.cue=16;seek(A,23,false)}
+ if(index===11)seek(A,24,false);
+ if([5,6,7,8,10,12,13,14].includes(index)){seek(A,32,false);seek(B,32,false)}
+ if([5,10,12].includes(index))levels(72,72);
+ all('.wavebox').forEach(x=>x.style.visibility=index===12?'hidden':'visible');
+ $('goal').hidden=false;progress(0);
+ if(index<=1){dots();feedback(index?'命中 0 / 4':'命中 0 / 8')}
+ else {readout(scores[index]?stars(scores[index]):'');feedback(scores[index]?'历史最佳':'');$('goal').hidden=!scores[index]}
+ action(icon('play')+'开始练习');$('action').disabled=!ready
+}
+function toggleClick(on){metro=on;$('metro').classList.toggle('lit',on);$('metro').style.color=on?'var(--a)':'';clickNext=0}
+function clickTrack(){
+ if(!metro||!A.playing||!ctx||ctx.state!=='running')return;
+ let now=clock(),p=position(A,now)-(A.track.offset||0);
+ if(clickNext<now-.015){clickIndex=Math.ceil(p-.013);clickNext=now+(clickIndex-p)*60/A.bpm}
+ if(clickNext>now+.10)return;
+ const tick=ctx.createOscillator(),g=gain(.0001),t=Math.max(now,clickNext);
+ tick.type='sine';tick.frequency.value=clickIndex%4===0?1280:825;
+ g.gain.setValueAtTime(.14,t);g.gain.exponentialRampToValueAtTime(.0001,t+.055);tick.connect(g);g.connect(mainGain);tick.start(t);tick.stop(t+.06);
+ clickIndex++;clickNext+=60/A.bpm
+}
+setInterval(clickTrack,25);
+function begin(){
+ if(!ready)return;
+ init();setup(lesson);$('goal').hidden=false;run=true;
+ st={phase:0,hits:0,last:-Infinity,errors:[],start:clock(),mistakes:0,steps:5};
+ if(lesson===0||lesson===1){
+  action('打拍');feedback('先听一轮再按');highlight('action')
+ }else{action(icon('reset')+'重试');readout('准备');feedback('跟随提示操作')}
+ if([5,6,7,8,10,12].includes(lesson)){
+    let shift=lesson===5?-.225:lesson===12?(Math.random()<.5?-1:1)*.235:0;
+    seek(B,32+shift,true)
+ }
+ play(A,true);clickNext=clock();clickIndex=Math.floor(position(A));clickTrack();
+ if(lesson===2){highlight('cue0');readout('CUE')}
+ if(lesson===3){highlight('pitch1');by(B,'pitch').focus({preventScroll:true})}
+ if(lesson===4||lesson===11){dots();highlight('play1')}
+ if(lesson===5||lesson===12){highlight(...(lesson===5?['plus1']:['plus1','minus1']));readout('听鼓点')}
+ if(lesson===6){highlight('listen1');readout('预听 B')}
+ if(lesson===7){highlight('level1');readout('0 / 8 拍');feedback('先推高 B')}
+ if(lesson===8){highlight('eq12');readout('低频交接');feedback('步骤 1 / 5')}
+ if(lesson===9){highlight('loop04');readout('4 拍循环')}
+ if(lesson===10){highlight('eq03');readout('高通滤波')}
+ if(lesson===13){highlight('verb0');readout('开启混响')}
+ if(lesson===14){highlight('sync1','pitch1');readout('对拍');st.steps=6}
+}
+function finish(rank,tip){
+ if(done||free)return;
+ run=false;done=true;highlight();listen(-1);toggleClick(false);progress(1);
+ scores[lesson]=Math.max(rank,scores[lesson]||0);save();$('goal').hidden=false;readout(stars(rank));feedback('本关完成');
+ $('title').textContent=lesson===14?'演出完成！':curriculum[lesson][0]+' · 过关';
+ instruction(tip);action(lesson===14?'查看成绩':'下一关 '+pad(lesson+2))
+}
+function tap(){
+ if(!run||lesson>1||!A.playing)return;
+ const t=clock(),p=position(A),every=lesson===0?1:4;
+ if(t-st.last<.29)return;
+ let correction=Math.min(.13,(ctx.outputLatency||0)+(ctx.baseLatency||0)+.006);
+ let ms=delta(p-correction*A.bpm/60,every)*60000/A.bpm;
+ st.last=t;const good=Math.abs(ms)<(lesson===0?155:165);
+ if(good){st.hits++;st.errors.push(Math.abs(ms))}else st.mistakes++;
+ let aim=lesson===0?8:4;progress(st.hits/aim);
+ feedback((Math.abs(ms)<55?'精准':ms<0?'偏早':'偏晚')+' '+Math.round(Math.abs(ms))+'ms · '+st.hits+'/'+aim);
+ if(st.hits>=aim){
+  let avg=st.errors.reduce((a,b)=>a+b,0)/aim;
+  finish(avg<75&&st.mistakes<3?3:avg<115?2:1,'平均误差 '+Math.round(avg)+' ms，命中 '+aim+' 次。'+(lesson===0?'现在试着每四拍只按一次。':'你已经能找到小节的起点了。'))
+ }
+}
+function interceptPlay(d){
+ if(!free&&!done&&!run&&d===A){begin();return true}
+ if(!run||d!==B||![4,11].includes(lesson))return false;
+ if(!A.playing){say('请先播放 A 盘');return true}
+ let err=lesson===4?delta(position(A),4):position(A)-32;
+ if(Math.abs(err*60/A.bpm)<.14){
+  seek(B,0,true);levels(72,72);let ms=Math.round(Math.abs(err)*60000/A.bpm);
+  finish(ms<55?3:ms<100?2:1,'入拍误差 '+ms+' ms。听听两首歌的鼓点有没有合成一下。')
+ }else{feedback(lesson===11?'再等到 09.1':err<0?'早了，下一轮再试':'晚了，下一轮再试');st.mistakes++}
+ return true
+}
+function lessonLock(type){
+ if(!free&&!done&&[3,4,5,11,12].includes(lesson)){say('这关练手动对拍，SYNC 暂时关闭');return true}
+ return false
+}
+function eventDJ(type,d){
+ if(d===A&&['play','pitch','jog','sync','cue','loop'].includes(type))clickNext=0;
+ if(!run)return;
+ if(lesson===2&&d===A){
+  if(type==='cue'&&Math.abs(A.cue-16)<.05){st.phase=1;progress(.5);instruction('标记已就绪。按 <strong>Q</strong> 或点 A 盘播放，听第 5 小节。','play0');readout('重新起播')}
+  if(type==='play'&&st.phase&&A.playing&&Math.abs(position(A)-16)<.18)finish(3,'从第 5 小节准确起播。以后可以用 长按 CUE 标记自己的起点。')
+ }
+ if(lesson===6&&type==='listen'){
+   if(monitoring===1){st.at=clock();st.phase=1;instruction('听满 4 拍，再点一次 <strong>B 盘耳机</strong> 回到主混音。','listen1')}
+   else if(st.phase&&monitoring===-1&&(clock()-st.at)*B.bpm/60>=4&&B.playing)finish(3,'已经返回主混音。B 盘依然在播放，B 推子仍在底部。')
+   else{st.phase=0;feedback('再点 B 盘耳机试试');progress(0)}
+ }
+ if(type==='bump'&&d===B)st.nudged=true;
+ if(type==='pitch'&&d===B)st.tuned=true;
+ if(lesson===9&&type==='loop'&&d===A){
+  if(A.loop===4){st.at=clock();st.phase=1;instruction('听完两轮，再点亮起的 <strong>4</strong> 退出循环。','loop04')}
+  else if(st.phase&&A.loop===0&&A.playing&&(clock()-st.at)*A.bpm/60>=8)finish(3,'循环已释放，音乐继续向前。可以试试用 2 拍循环做更短的重复。')
+  else{st.phase=0;feedback('重新启用 4 拍循环');progress(0)}
+ }
+}
+function aligned(){return Math.abs(A.bpm-B.bpm)<=.31&&Math.abs(delta(position(B)-position(A),4)*60000/A.bpm)<90&&A.playing&&B.playing}
+function bassSwap(now,exam){
+ let start=exam?1:0,phase=st.phase-start;
+ if(exam&&phase<0){
+   if(aligned()){stage(1,'先向下拖 <strong>B 盘 LOW</strong> 至底，准备交接。',['eq12'],.16);readout('交换低频')}
+   else feedback(B.playing?'小节偏差 '+Math.round(Math.abs(delta(position(B)-position(A),4))*60000/A.bpm)+' ms':'先对齐速度和拍位');
+   return
+ }
+ if(!A.playing||!B.playing){feedback('两盘都要播放');return}
+ const a=A.eq[2],b=B.eq[2],next=(text,id)=>stage(st.phase+1,text,[id],(st.phase+1)/st.steps);
+ if(phase===1&&b>-80){st.phase=start;instruction('再次把 B 的 LOW 向下拖到底。','eq12');return}
+ if(phase===0&&b<=-85){st.at=now;next('向上推 B 音量至 90% 以上，让两盘叠在一起。','level1')}
+ else if(phase===1&&B.level>=90&&b<=-80)next('把 <strong>A 盘 LOW</strong> 向下拖到底，移走旧贝斯。','eq02');
+ else if(phase===2&&a<=-85)next('双击 <strong>B 盘 LOW</strong> 恢复到 0 dB，接入新贝斯。','eq12');
+ else if(phase===3&&Math.abs(b)<=5&&a<=-80)next('把 A 音量平稳拉到底，保留 B 的声音。','level0');
+ else if(phase===4&&A.level<=3&&B.level>=90){
+   if(a>-75||Math.abs(b)>10){feedback('A 低音关，B 低音回正');return}
+   if(exam&&!aligned()){feedback('失去同步，请按 B 的 SYNC');highlight('sync1');return}
+   let time=(now-st.at)*A.bpm/60;
+   if(exam&&time<4){st.phase=1;levels(100,0);flat();instruction('交接太快，用至少 4 拍。重新切掉 B 盘 LOW。','eq12');return}
+   finish(time>=4&&time<=18?3:2,exam?'双盘已对齐，低频交接完成，用时 '+time.toFixed(1)+' 拍。现在可以自由录一段自己的混音。':'贝斯已交给 B。试着把两个 LOW 的切换放在小节第一拍。')
+ }
+}
+function updateLesson(now){
+ if(free){if(ctx){readout(Math.abs(A.bpm-B.bpm).toFixed(1)+' BPM');feedback(monitoring<0?'两盘速度差':'正在预听 '+names[monitoring]+' 盘')}return}
+ if(!run)return;
+ let p=position(A),beat=wrap(p,4),b=60/A.bpm;
+ if([0,1,4,11].includes(lesson)){
+   const targets=$('targets').children;
+   for(let i=0;i<targets.length;i++)targets[i].classList.toggle('hit',A.playing&&Math.floor(beat)===i&&beat%1<.74);
+   if(lesson===11){
+    if(p>32+.25){seek(A,24,true);st.mistakes++;say('回到第 7 小节，再数两小节',1600)}
+    feedback('A · '+pad(Math.floor(p/4)+1)+'.'+(Math.floor(beat)+1)+' / 09.1')
+   }
+   if(lesson===4&&!st.mistakes)feedback('等下一轮的 1')
+ }
+ if(lesson===3||lesson===5||lesson===12){
+   const speed=lesson===3,err=speed?B.bpm-A.bpm:delta(position(B)-p,4)*b*1000,abs=Math.abs(err);
+   let good=speed?abs<.21&&st.tuned:abs<30&&A.playing&&B.playing&&st.nudged&&Math.abs(B.bpm-A.bpm)<.15;
+   if(lesson!==12)readout(speed?(err>0?'+':'')+err.toFixed(1)+' BPM':Math.round(abs)+' ms');
+   if(!good){st.held=0;progress(0);feedback(lesson===12?'试着用耳朵判断':speed?(err>0?'B 偏快，往下拖':'B 偏慢，往上拖'):err<0?'B 落后，按 ＋':'B 超前，按 −')}
+   else{st.held=st.held||now;progress((now-st.held)/2);feedback('很接近，保持两秒');if(now-st.held>=2)finish(abs<(speed?.06:14)?3:2,speed?'两盘速度差只剩 '+abs.toFixed(1)+' BPM。下一步是把两个第一拍对齐。':'两盘拍位偏差 '+Math.round(abs)+' ms。记住这时鼓声的清晰度。')}
+ }
+ if((lesson===6||lesson===9)&&st.phase){
+  let beats=(now-st.at)/b,aim=lesson===6?4:8;
+  if(!(lesson===6?B:A).playing){st.at=now;feedback('请继续播放');return}
+  progress(beats/aim);readout(Math.min(aim,Math.floor(beats))+' / '+aim+' 拍');feedback(beats>=aim?'现在再点一次':'仔细听')
+ }
+ if(lesson===7){
+   if(!A.playing||!B.playing){feedback('请播放两盘');return}
+   if(!st.at&&B.level>1){st.at=now;st.a=new Set();st.b=new Set();st.quiet=false}
+   if(st.at){
+    const count=(now-st.at)/b;
+    st.a.add(Math.round(A.level/10));st.b.add(Math.round(B.level/10));
+    if(A.level+B.level<55)st.quiet=true;
+    if(B.level>=90&&!st.phase){st.phase=1;instruction('现在拉低 A 的音量，让 B 独奏。','level0')}
+    readout(count.toFixed(1)+' / 8 拍');progress((100-A.level+B.level)/200);
+    feedback(st.phase?'拉低 A':'推高 B');
+    if((B.level>=96&&A.level<=4)||count>14){
+     if(count>=4.5&&count<=14&&!st.quiet&&st.a.size>=6&&st.b.size>=6){
+      finish(Math.abs(count-8)<1.6?3:2,'用 '+count.toFixed(1)+' 拍完成了交接。听听现在单独播放的 B。')
+     }else{
+      levels(100,0);st.at=null;st.phase=0;progress(0);readout('再来一次');feedback('每根推子用约 2 秒');
+      instruction('慢慢推高 B，再拉低 A。每根推子用 4 拍，别一下跳到头。','level1')
+     }
+    }
+   }
+ }
+ if(lesson===8||lesson===14)bassSwap(now,lesson===14);
+ if(lesson===10){
+  if(!st.phase&&A.eq[3]>=60){st.phase=1;progress(.25);instruction('打开 A 的 <strong>ECHO</strong>，听半拍的重复声。','fx0');readout('回声')}
+  else if(st.phase===1&&A.fx){st.phase=2;progress(.5);instruction('点播放键暂停 A，听回声慢慢变淡。','play0')}
+  else if(st.phase===2&&!A.playing&&A.fx){st.phase=3;st.at=now;progress(.75);instruction('等回声延续两拍，再把 A 盘音量拉到底。');readout('留两拍')}
+  else if(st.phase===3&&now-st.at>=b*2){
+    if(!st.allowed){st.allowed=true;st.early=A.level<5;highlight('level0');readout('拉低 A')}
+    if(A.level<=3&&B.playing&&B.level>0)finish(st.early?2:3,st.early?'尾音切得有点早，下次试试再等两拍。':'回声散去，B 盘自然接管。回听时留意尾音有没有盖住新歌。')
+  }
+ }
+
+ if(lesson===13){
+  if(!st.phase&&A.verb&&A.playing){st.phase=1;st.at=now;instruction('保持播放，听混响中的电钢和弦。','verb0')}
+  if(st.phase===1){
+   if(!A.verb||!A.playing){st.at=now;feedback('打开混响并播放 A');return}
+   let beats=(now-st.at)/b;progress(Math.min(.5,beats/8));readout(Math.min(4,Math.floor(beats))+' / 4 拍');
+   if(beats>=4){st.phase=2;instruction('暂停 A，听和弦在房间里慢慢消散。','play0');feedback('暂停 A')}
+  }
+  if(st.phase===2&&!A.playing&&A.verb){st.phase=3;st.at=now;instruction('先等尾音散去，保留两秒。');readout('听尾音');feedback('稍等两秒')}
+  if(st.phase===3){
+   if(!A.verb||A.playing){st.phase=0;instruction('重新播放 A，打开 REVERB，再听满 4 拍。','verb0');feedback('再试一次');return}
+   progress(.5+Math.min(.5,(now-st.at)/4));
+   if(now-st.at>=2){st.phase=4;instruction('关闭 A 的 REVERB，回到干声。','verb0');readout('关闭混响');feedback('返回干声')}
+  }
+  if(st.phase===4&&!A.verb)finish(3,'你已经听过混响的尾音。现在播放 A，对比干声的清晰度。')
+ }
+}
+
+let offlineStatus='请通过 HTTPS 站点打开以启用离线练习';
+function refreshOfflineStatus(message){
+  if(message)offlineStatus=message;
+  const node=$('offlineState');
+  if(node)node.textContent=offlineStatus;
+}
+if(typeof location!=='undefined' && /^https?:$/.test(location.protocol) && window.isSecureContext && navigator.serviceWorker){
+  const workers=navigator.serviceWorker;
+  const scope=new URL('./',location.href).href;
+  refreshOfflineStatus('正在准备离线课程…');
+  function checkCache(){
+    const worker=workers.controller;
+    if(worker?.scriptURL===scope+'sw.js')worker.postMessage('check-cache');
+  }
+  workers.addEventListener('message',event=>{
+    if(event.source?.scriptURL!==scope+'sw.js'||event.data?.type!=='gc-offline')return;
+    refreshOfflineStatus(event.data.ok?'离线就绪 · 6 首曲目 · 15 关':'缓存不完整，请联网后重新打开');
+  });
+  workers.addEventListener('controllerchange',checkCache);
+  window.addEventListener('pageshow',checkCache);
+  workers.register('./sw.js',{scope:'./', updateViaCache:'none'}).then(async reg=>{
+    if(reg.scope!==scope)return;
+    const worker=reg.installing;
+    if(worker)worker.addEventListener('statechange',()=>{
+      if(worker.state==='redundant'&&!reg.active)refreshOfflineStatus('暂时无法缓存，请联网重试');
+    });
+    await workers.ready;
+    checkCache();
+  }).catch(()=>{
+    if(workers.controller?.scriptURL===scope+'sw.js')checkCache();
+    else refreshOfflineStatus('离线功能暂不可用，仍可在线练习');
+  });
+}
+
+let recording=false,processor,chunks=[],recordFrames=0,recTime,recURL,lastRecord,loadTarget=0;
+$('metro').onclick=()=>toggleClick(!metro);
+function catalog(){
+ show('课程目录 · '+scores.filter(Boolean).length+' / '+curriculum.length,
+  curriculum.map(([t],i)=>((i%3===0)?'<h3 style="margin:12px 0 5px">'+groups[Math.floor(i/3)]+'</h3>':'')+'<button data-lesson="'+i+'" class="lessonItem '+(!free&&lesson===i?'current':'')+'"><span class="mono muted">'+pad(i+1)+'</span>'+t+'<span class="stars">'+(scores[i]?stars(scores[i]):'')+'</span></button>').join(''));
+ all('[data-lesson]').forEach(el=>el.onclick=()=>{closeModal();setup(+el.dataset.lesson)})
+}
+function notes(){
+ if(free)return help();
+ const [t,,a,b,c]=curriculum[lesson];
+ show(pad(lesson+1)+' · '+t,'<h3>先听什么</h3><p>'+a+'</p><h3>动手试试</h3><p>'+b+'</p><h3>回听要点</h3><p>'+c+'</p><button class="primary" id="practice">'+(run?'回到练习':'开始练习')+'</button>');
+ $('practice').onclick=()=>{closeModal();if(!run)begin()}
+}
+function help(){
+ show('混音台指南',`<h3>第一次玩</h3><p>点「开始练习」，先听一轮，再跟着鼓点轻点「打拍」。点绿色课程编号选择关卡。星级和关卡进度保存在当前设备上。</p>
+ <div class="installInfo"><img src="./icon-180.png" width="46" height="46" alt=""><div><b>GreenCorner Beat</b><small role="status" id="offlineState"></small></div></div>
+ <p>${window.navigator?.standalone || window.matchMedia('(display-mode: standalone)').matches ? '当前已从主屏幕启动。' : '用 iPhone 的 Safari 打开，轻点「分享」→「添加到主屏幕」，开启「作为网页 App 打开」后点「添加」。'}首次从主屏幕打开时保持联网，看到「离线就绪」即可断网练习。导入的歌曲和录音仅在当前会话中可用，退出前请导出录音。</p>
+ <h3>两根独立音量推子</h3><p>向上推会变响，向下拉到底会静音。先让 A 在上、B 在下，播放两盘，推高 B 再拉低 A。可以用两根手指同时操作。耳机键只改变监听，录制的仍是主混音。</p>
+ <h3>找拍与调速</h3><p>拖动波形或转动唱片来定位。长按 CUE 存起点，轻点回到起点。手机在 BPM 面板上下拖动速度数字，桌面拖 TEMPO。＋ / − 微调位置 25 毫秒。SYNC 对齐速度和小节位置，另一盘正在播放时会启动本盘。</p>
+ <h3>均衡与效果</h3><p>EQ 上下拖动调节，双击回正。FILTER 向上削低频，向下削高频。FX 页的 ECHO 是半拍回声，REVERB 是有衰减尾音的立体声混响。两项初始都关闭。LOOP 点亮后按标注拍数循环，再点一次退出。</p>
+ <h3>录制与选曲</h3><p>曲库有六首原创 Jazzy House，也能导入本机歌曲。主混音最多录制 5 分钟，录完可回听和导出 WAV。监听音量和 A 盘节拍器不会影响录音。练习时建议使用扬声器或有线耳机，并保持屏幕亮起。</p>
+ <h3>键盘</h3><p>Q / W 播放 A / B，A / S 跳到 CUE，Shift + CUE 设起点。Z / X 降低或升高 A 音量，N / M 控制 B。空格打拍或启停，Esc 暂停两盘。</p><button class="surface" id="resetfx">重置两盘 EQ 和效果</button>`);
+ refreshOfflineStatus();
+ $('resetfx').onclick=()=>{flat();closeModal()}
+}
+function freestyle(reset=false){
+ run=done=false;free=true;highlight();progress(0);
+ if(reset){halt();mount(A,tracks[0]);mount(B,tracks[1]);levels(100,0)}
+ all('.wavebox').forEach(x=>x.style.visibility='visible');toggleClick(false);
+ $('train').classList.remove('active');$('free').classList.add('active');
+ $('catalog').innerHTML=icon('disc')+' FREE SESSION';$('notes').innerHTML=icon('book')+'操作指南';
+ $('title').textContent='自由混音';instruction('选两首歌，推高下一盘，再拉低上一盘。');
+ $('again').innerHTML=icon('reset')+'重置';$('goal').hidden=false;
+ readout(Math.abs(A.bpm-B.bpm).toFixed(1)+' BPM');feedback('两盘速度差');action(icon('library')+'选择曲目')
+}
+function library(target=0){
+ loadTarget=target;
+ show('唱片箱 · '+tracks.length+' 首',`<p style="margin-top:0">${free?'选择要装载的唱盘。':'选择曲目会进入自由混音，已获得的星级会保留。'}</p><div id="list"></div><br><div class="row"><button class="surface" id="import">导入本地音乐</button><small>MP3 / WAV / M4A</small></div>`);
+ tracks.forEach(t=>{
+   let item=document.createElement('div');item.className='trackrow row';
+   item.innerHTML='<canvas width="128" height="128" class="art"></canvas><span class="desc"><b></b><small></small></span><button class="surface">装入 A</button><button class="surface">装入 B</button>';
+   item.querySelector('b').textContent=t.title;item.querySelector('small').textContent=t.style+' · '+t.bpm+' BPM · '+t.key;paint(item.firstChild,t.id);
+   item.querySelectorAll('button').forEach((x,n)=>{x.style.color=colors[n];x.onclick=()=>loadTrack(n,t)});
+   $('list').append(item)
+ });
+ $('import').onclick=()=>$('local').click()
+}
+async function loadTrack(n,t){
+ closeModal();if(!free)freestyle();
+ let d=decks[n];play(d,false);let token=++d.token;by(d,'name').textContent='准备唱片…';
+ try{await prepare(t);if(token!==d.token)return;mount(d,t);if(monitoring===n)listen(-1);say(names[n]+' 盘已装入 '+t.title)}
+ catch{say('载入失败，请换一首曲目');mount(d,d.track)}
+}
+$('local').onchange=async e=>{
+ let f=e.target.files[0];e.target.value='';if(!f)return;
+ init();show('导入本地音乐','正在本机解码…');
+ try{
+  if(f.size>120*1024*1024)throw Error('请选择 120 MB 以内的文件');
+  let ab=await ctx.decodeAudioData(await f.arrayBuffer());if(ab.duration<10||ab.duration>900)throw Error('曲长需在 10 秒到 15 分钟之间');
+  let t={title:f.name.replace(/\.[^.]+$/,''),local:true,style:'本地音乐',key:'自定网格',sr:ab.sampleRate,id:tracks.length,data:[ab.getChannelData(0),ab.getChannelData(Math.min(1,ab.numberOfChannels-1))],buffer:ab};
+  peaks(t);show('设置节拍网格','<h3 id="filename"></h3><p>播放试听，跟随稳定的鼓点点「打拍测速」至少 5 次，或直接输入已知 BPM。播放到第 1 拍时点「设第一拍」。固定速度的曲子效果最佳。</p><audio controls id="preview"></audio><p class="row"><button class="surface" id="tapbpm">打拍测速</button><input id="manual" type="number" step="0.1" min="45" max="220" value="94"> BPM</p><p class="row"><button class="surface" id="mark">设第一拍</button><input id="offset" type="number" min="0" step=".001" value="0"> 秒</p><button id="putA" class="primary">装入 A</button>　<button id="putB" class="surface">装入 B</button>');
+  $('filename').textContent=t.title;
+  let url=URL.createObjectURL(f),p=$('preview');p.src=url;let times=[];
+  $('modal').addEventListener('close',()=>{p.pause();URL.revokeObjectURL(url)},{once:true});
+  $('mark').onclick=()=>$('offset').value=p.currentTime.toFixed(3);
+  $('tapbpm').onclick=()=>{let now=performance.now();if(now-times.at(-1)>1500)times=[];times.push(now);if(times.length>16)times.shift();if(times.length>1)$('manual').value=(60000*(times.length-1)/(now-times[0])).toFixed(1);$('tapbpm').textContent='打拍 × '+times.length};
+  names.forEach((s,n)=>$('put'+s).onclick=()=>{t.bpm=+$('manual').value;t.offset=+$('offset').value*t.bpm/60;if(t.bpm<45||t.bpm>220||t.offset<0||t.offset>=(ab.duration-1)*t.bpm/60){$('filename').textContent='请输入 45–220 BPM 和有效起点';return}tracks.push(t);loadTrack(n,t)})
+ }catch(err){show('无法导入','<p>请检查时长（10 秒至 15 分钟）、文件大小（120 MB 内）和音频格式。支持浏览器可解码的本地音乐。</p>')}
+};
+function showRecord(){
+ if(!recURL)return;
+ show('回听主混音','<p>先暂停两盘，听一遍刚才的过渡。注意鼓点、低频和接口处的音量。</p><audio id="result" controls></audio><p><button class="primary" id="download">保存 WAV</button>　<small>下一次录制会替换本次回听</small></p>');
+ const a=$('result');a.src=recURL;$('modal').addEventListener('close',()=>a.pause(),{once:true});
+ $('download').onclick=()=>{const link=document.createElement('a');link.href=recURL;link.download='GreenCorner-Beat-'+Date.now()+'.wav';link.click()}
+}
+function endRecording(){
+ if(!recording)return;recording=false;compressor.disconnect(processor);processor.disconnect();processor.onaudioprocess=null;
+ let h=new ArrayBuffer(44),v=new DataView(h),str=(p,s)=>{for(let i=0;i<s.length;i++)v.setUint8(p+i,s.charCodeAt(i))},int=(p,n)=>v.setUint32(p,n,true);
+ str(0,'RIFF');int(4,36+recordFrames*4);str(8,'WAVEfmt ');int(16,16);int(20,131073);int(24,ctx.sampleRate);int(28,ctx.sampleRate*4);int(32,1048580);str(36,'data');int(40,4*recordFrames);
+ if(recURL)URL.revokeObjectURL(recURL);recURL=URL.createObjectURL(new Blob([h,...chunks],{type:'audio/wav'}));chunks=[];
+ $('rec').className='';$('rec').innerHTML='<i></i>录制';$('take').hidden=false;
+}
+$('rec').onclick=()=>{
+ if(recording){endRecording();halt();if(run){run=false;action(icon('play')+'重新开始')}showRecord();return}
+ init();chunks=[];recordFrames=0;recording=true;processor=ctx.createScriptProcessor(4096,2,2);processor.onaudioprocess=e=>{
+  if(!recording)return;
+  const l=e.inputBuffer.getChannelData(0),r=e.inputBuffer.getChannelData(1),data=new Int16Array(l.length*2);
+  for(let i=0;i<l.length;i++){data[i*2]=clamp(l[i],-1,1)*32766;data[i*2+1]=clamp(r[i],-1,1)*32766}recordFrames+=l.length;chunks.push(data);
+  $('rec').innerHTML='<i></i>停止 '+fmt(recordFrames/ctx.sampleRate);if(recordFrames>=ctx.sampleRate*300){endRecording();say('已录满 5 分钟，点击回听保存')}
+ };
+ compressor.connect(processor);processor.connect(ctx.destination);$('rec').className='live';$('take').hidden=true;say('正在录制主混音，最长 5 分钟。再点一次结束。')
+};
+$('take').onclick=()=>{halt();showRecord()};
+$('catalog').onclick=()=>free?library():catalog();$('library').onclick=()=>library();$('train').onclick=()=>free?setup():catalog();$('free').onclick=()=>{if(!free)freestyle()};
+$('help').onclick=help;$('notes').onclick=notes;$('stop').onclick=stopAll;$('again').onclick=()=>free?freestyle(true):setup();
+let tapGuard=-Infinity;
+$('action').addEventListener('pointerdown',e=>{
+ if(run&&lesson<2&&e.button===0){tapGuard=performance.now();tap()}
+});
+$('action').onclick=e=>{
+ if(e.detail!==0&&performance.now()-tapGuard<350)return;
+
+ if(free){library();return}
+ if(done){if(lesson===14)catalog();else setup(lesson+1);return}
+ if(run&&lesson<2)tap();else begin()
+};
+window.addEventListener('keydown',e=>{
+ if($('modal').open||e.ctrlKey||e.metaKey||e.altKey||e.defaultPrevented)return;
+ let k=e.code;
+ if(!['KeyQ','KeyW','KeyA','KeyS','Space','Escape','KeyZ','KeyX','KeyN','KeyM'].includes(k))return;
+ e.preventDefault();const keys=['KeyZ','KeyX','KeyN','KeyM'];if(e.repeat&&!keys.includes(k))return;
+ if(k==='Escape'){stopAll();return}
+ if(!ready)return;
+ if(k==='Space'){
+  if(!free&&!run&&!done){begin();return}
+  if(run&&lesson<2){tap();return}
+  if(run&&[4,11].includes(lesson)){interceptPlay(B);return}
+  const on=noMotion();decks.forEach(d=>play(d,on));clickNext=0
+ }
+ if(k==='KeyQ'||k==='KeyW')$(k==='KeyQ'?'play0':'play1').click();
+ if(k==='KeyA'||k==='KeyS'){let d=k==='KeyA'?A:B;cue(d,e.shiftKey);eventDJ(e.shiftKey?'setcue':'cue',d)}
+ if(keys.includes(k)){let i=keys.indexOf(k),d=decks[i>>1];level(d,d.level+(i%2?2:-2));eventDJ('level',d)}
+});
+setup();$('action').textContent='准备唱片…';requestAnimationFrame(frame);
+Promise.all([prepare(tracks[0]),prepare(tracks[1])]).then(()=>{
+ ready=true;decks.forEach(d=>d.dirty=true);$('action').disabled=false;action(free?icon('library')+'选择曲目':icon('play')+'开始练习')
+ for(const d of decks)draw(d,position(d));
+}).catch(()=>{say('音乐加载失败，请刷新页面',10000)});
+
+})();
+</script>
+</body></html>

@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "GreenCorner Beat",
+  "short_name": "GreenCorner",
+  "description": "在手机上用 6 首原创 Jazzy House 和 15 节互动课程练习 DJ 混音。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#14971c",
+  "theme_color": "#14971c",
+  "categories": ["music", "education", "games"],
+  "icons": [
+    {"src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "./maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
