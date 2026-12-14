@@ -431,7 +431,7 @@ audio{width:100%}
   #tabs{display:none}
   #units{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr) minmax(0,.82fr) minmax(0,1fr) minmax(0,.82fr);gap:2px;padding:0;min-height:0;height:100%;align-content:stretch}
   #eqs0,#eqs1{grid-column:1/-1;display:flex!important;flex-direction:row;align-items:center;justify-content:space-around;width:100%;min-width:0;gap:2px}
-  #eqs0:before,#eqs1:before{font:700 8px var(--mono);height:auto;aspect-ratio:auto;padding:2px 3px;border-radius:3px}
+  #eqs0:before,#eqs1:before{display:grid;width:18px;font:700 8px var(--mono);height:auto;aspect-ratio:auto;padding:2px 3px;border-radius:3px}
   #effects0,#effects1{grid-column:1;display:flex!important;flex-direction:row;align-items:center;width:100%;min-width:0;gap:2px}
   #loops0,#loops1{grid-column:2;display:flex!important;flex-direction:row;align-items:center;width:100%;min-width:0;gap:2px}
   #tempo0,#tempo1{grid-column:3/-1;display:flex!important;flex-direction:row;align-items:center;width:100%;min-width:0;gap:2px}
@@ -714,7 +714,7 @@ const banks=['eqs','effects','loops','tempo'];
 function switchPanel(n){
  panel=n;
  all('[data-bank]').forEach(el=>{el.classList.toggle('on',Number(el.dataset.bank)===n);el.setAttribute('aria-pressed',Number(el.dataset.bank)===n)});
- banks.forEach((name,i)=>{for(let v=0;v<2;v++)$(name+v).hidden=small.matches&&n!==i})
+ banks.forEach((name,i)=>{for(let v=0;v<2;v++)$(name+v).hidden=small.matches&&!landscapeMixer.matches&&n!==i})
 }
 function responsive(){
  for(let n=0;n<2;n++){
