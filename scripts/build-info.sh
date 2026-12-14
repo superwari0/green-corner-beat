@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Run immediately before uploading the Pages artifact, including manual re-runs.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+: "${GITHUB_SHA:?}" "${GITHUB_RUN_NUMBER:?}" "${GITHUB_RUN_ATTEMPT:?}"
+mkdir -p info
+cat >info/version.txt <<EOF
+GreenCorner Beat
+部署时间：$(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M:%S %:z')
+版本号：v${GITHUB_RUN_NUMBER}.${GITHUB_RUN_ATTEMPT} (${GITHUB_SHA:0:12})
+EOF
+
+# Keep the text readable without JS. Revalidate separately on return visits
+# because GitHub Pages can serve a cached index.html after a deployment.
+cat >info/index.html <<EOF
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GreenCorner Beat · 部署信息</title>
+<pre id="info">$(cat info/version.txt)</pre>
+<script>
+window.addEventListener('pageshow', async () => {
+  try {
+    const response = await fetch('./version.txt?t=' + Date.now(), {cache: 'no-store'});
+    if (response.ok) document.getElementById('info').textContent = await response.text();
+  } catch {
+    // Leave the embedded deployment details in place when offline.
+  }
+});
+</script>
+</html>
+EOF
