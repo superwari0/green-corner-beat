@@ -1065,10 +1065,28 @@ if(typeof location!=='undefined' && /^https?:$/.test(location.protocol) && windo
     if(event.source?.scriptURL!==scope+'sw.js'||event.data?.type!=='gc-offline')return;
     refreshOfflineStatus(event.data.ok?'离线就绪 · 6 首曲目 · 15 关':'缓存不完整，请联网后重新打开');
   });
-  workers.addEventListener('controllerchange',checkCache);
+  const hadController=!!workers.controller;
+  let updatePending=false,reloading=false;
+  function applyUpdate(){
+    if(!updatePending||reloading||run||recording)return;
+    reloading=true;
+    location.reload();
+  }
+  workers.addEventListener('controllerchange',()=>{
+    checkCache();
+    if(!hadController)return;
+    updatePending=true;
+    refreshOfflineStatus('已更新到新版本，停止练习后自动刷新');
+    applyUpdate();
+  });
+  setInterval(applyUpdate,3000);
   window.addEventListener('pageshow',checkCache);
   workers.register('./sw.js',{scope:'./', updateViaCache:'none'}).then(async reg=>{
     if(reg.scope!==scope)return;
+    const checkUpdate=()=>reg.update().catch(()=>{});
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
+    window.addEventListener('online',checkUpdate);
+    setInterval(checkUpdate,10*60*1000);
     const worker=reg.installing;
     if(worker)worker.addEventListener('statechange',()=>{
       if(worker.state==='redundant'&&!reg.active)refreshOfflineStatus('暂时无法缓存，请联网重试');
